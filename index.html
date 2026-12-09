@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='129ccd3-1796816055'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-129ccd3-1796816055.pck';window.SIRA_VILLE='sira-ville-fe03a3375d.pck';window.SIRA_CAMP='sira-camp-fe03a3375d.pck';window.SIRA_TENTE='sira-tente-fe03a3375d.pck';window.SIRA_CAMP_LEGER='sira-camp-fe03a3375d-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-fe03a3375d-leger.pck';window.SIRA_EDITEUR='sira-editeur-8e77eb62cd.pck';window.SIRA_TAILLES={'sira-tente-fe03a3375d.pck':7291768,'sira-ville-fe03a3375d.pck':77606144,'sira-camp-fe03a3375d.pck':30494652,'sira-camp-fe03a3375d-leger.pck':23718588,'sira-ville-fe03a3375d-leger.pck':67481344};window.SIRA_POIDS={'sira-moteur-eecd8de32f.wasm':8133380}</script>
+	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='3318a94-1796846145'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-3318a94-1796846145.pck';window.SIRA_VILLE='sira-ville-fe03a3375d.pck';window.SIRA_CAMP='sira-camp-fe03a3375d.pck';window.SIRA_TENTE='sira-tente-fe03a3375d.pck';window.SIRA_CAMP_LEGER='sira-camp-fe03a3375d-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-fe03a3375d-leger.pck';window.SIRA_EDITEUR='sira-editeur-8e77eb62cd.pck';window.SIRA_TAILLES={'sira-tente-fe03a3375d.pck':7291768,'sira-ville-fe03a3375d.pck':77606144,'sira-camp-fe03a3375d.pck':30494652,'sira-camp-fe03a3375d-leger.pck':23718588,'sira-ville-fe03a3375d-leger.pck':67481344};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Sira v2</title>
@@ -35,7 +35,9 @@ body { color: white; background-color: #2a1408; overflow: hidden; touch-action: 
 	font-weight: 800; font-size: min(3.6vw, 3.2vh); letter-spacing: .03em;
 }
 #sira-barre { width: min(70vw, 520px); height: 22px; border-radius: 12px; background: #3a1a0a; border: 3px solid #5a2f0c; overflow: hidden; }
-#sira-plein { height: 100%; width: 0%; background: linear-gradient(#ffe27a, #f5b921); border-radius: 9px; transition: width .25s linear; }
+/* La barre glisse par « transform » : le navigateur la fait avancer tout seul, même pendant que le jeu
+   occupe tout le processeur (avec « width » elle restait figée puis sautait). */
+#sira-plein { height: 100%; width: 100%; transform: translateX(-100%); background: linear-gradient(#ffe27a, #f5b921); border-radius: 9px; transition: transform .25s linear; will-change: transform; }
 #sira-texte { font-size: min(4.2vw, 3.4vh); font-weight: 700; color: #fff3d6; min-height: 1.3em; }
 #sira-note { font-size: min(3.4vw, 2.8vh); color: #ffcf9a; min-height: 1.3em; padding: 0 1em; }
 /* TOURNE-CSS-DEBUT : téléphone tenu debout (yahya, 2026-11-19 : « tout est petit »). Le jeu est fait
@@ -112,9 +114,9 @@ body { color: white; background-color: #2a1408; overflow: hidden; touch-action: 
 		</script>
 		<!-- TOURNE-HTML-FIN -->
 
-		<script src="sira-moteur-eecd8de32f.js"></script>
+		<script src="sira-moteur-d1761edc41.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-eecd8de32f","experimentalVK":false,"fileSizes":{"sira-129ccd3-1796816055.pck":3949292,"sira-moteur-eecd8de32f.wasm":31937358},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-3318a94-1796846145.pck":3955820,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 // Petit départ : la tente du réveil fait partie des fichiers de départ (scripts/paquets.gd).
 if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA_TENTE] = window.SIRA_TAILLES[window.SIRA_TENTE];
@@ -174,6 +176,422 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 	console.log('SIRA points ' + vrai + ' → ' + pts);
 }());
 
+/* RECETTES DE DESSIN PRÉPARÉES EN AVANCE (2026-12-08, mesuré dans le Chrome de yahya : GTX 1050 Ti,
+ * Windows). Avant de dessiner un matériau, la carte graphique doit fabriquer son « programme »
+ * (shader). Sous Chrome/Windows chaque programme coûte 0,2 à 0,5 s, le moteur les demande un par un
+ * et attend chaque réponse : 77 programmes = 9 à 11 s sur les 17 s du démarrage, refaits à presque
+ * chaque lancement (la réserve de Chrome est trop petite : une partie jouée en chasse ceux du
+ * départ). Ici la page retient, à chaque lancement, les programmes que le jeu a demandés (leurs
+ * deux textes), et au lancement suivant elle les fait fabriquer TOUS ENSEMBLE dès l'ouverture de la
+ * page, pendant que le moteur démarre (KHR_parallel_shader_compile : la fabrication tourne sur les
+ * autres cœurs sans arrêter le jeu ; 24 programmes en 1,8 s au lieu de 5,8 s chez yahya). Quand le
+ * moteur demande un programme dont les deux textes sont EXACTEMENT ceux d'un programme préparé, il
+ * reçoit celui-là. Un texte qui a changé, un navigateur qui ne sait pas faire, le moindre doute :
+ * le jeu fabrique son programme comme avant. Allumé seulement là où c'est mesuré : navigateurs de
+ * la famille Chrome sous Windows (Direct3D) ; ailleurs rien ne change. La liste reste sur
+ * l'appareil (Cache Storage « sira-recettes-1 »), jamais envoyée. ?sans-recettes coupe tout ;
+ * ?recettes-force l'allume partout (robots). État : window.siraRecettes(). Notice :
+ * docs/chargement-web.md, « Recettes de dessin préparées en avance ». */
+(function () {
+	const etat = { apprises: 0, preparees: 0, reprises: 0, demandees: 0, ratees: 0, pretes: -1, envoi: -1, tot: false, coupe: '', inconnus: [] };
+	window.siraRecettes = function () { return etat; };
+	window.siraRecettesPret = function () { /* rien */ };
+	if (/(^|[?&])(pause|sans-recettes)(&|$)/.test(location.search)) { etat.coupe = 'lien'; return; }
+	if (!('caches' in window) || typeof WeakMap !== 'function' || typeof Worker !== 'function') { etat.coupe = 'navigateur'; return; }
+	const force = /(^|[?&])recettes-force(&|$)/.test(location.search);
+	let famille = false;
+	try {
+		const m = navigator.userAgentData;
+		famille = (m && m.brands) ? m.brands.some(function (b) { return /Chromium/i.test(b.brand); }) : /Chrome\//.test(navigator.userAgent);
+	} catch (e) { famille = false; }
+	if (!force && !(famille && /Direct3D/i.test(String((window.siraAppareil || {}).gpu || '')))) { etat.coupe = 'appareil'; return; }
+
+	const RESERVE = 'sira-recettes-1';
+	const MOTEUR = String(GODOT_CONFIG.executable || '');
+	const CLE = new URL('recettes-' + MOTEUR + '.json', location.href).href;
+	const TOT = 'sira-recettes-tot';
+	const MAX_PROGS = 160, MAX_OCTETS = 24e6;
+	/* Programmes en fabrication en même temps. Tous d'un coup (premier essai), la carte graphique
+	 * prenait tous les cœurs pendant 4 s et le moteur, qui démarre au même moment, perdait 2,5 s
+	 * (mesuré chez yahya, 12 cœurs, quand Chrome n'a plus les programmes en réserve). */
+	const EN_VOL = Math.max(2, Math.min(6, Math.round((navigator.hardwareConcurrency || 4) / 3)));
+	const COMPILE_STATUS = 0x8B81, LINK_STATUS = 0x8B82, CURRENT_PROGRAM = 0x8B8D, SOMMET = 0x8B31, PIXEL = 0x8B30;
+	const t0 = performance.now();
+	let appris = null;       // la liste du lancement d'avant : { v, moteur, par, attrs, exts, srcs: [texte], types: [type], progs: [[sommet, pixel, retours]] }
+	let heritee = false;     // la liste lue est celle d'un moteur d'avant (moteur mis à jour) : elle sert une fois, puis est réécrite au nom de celui-ci
+	let g = null, ext = null;   // l'image du jeu (WebGL2), et la fabrication en parallèle
+	let attrsMoteur = null;  // les réglages de l'image demandés par le moteur à ce lancement
+	let parLaPage = false;   // l'image est ouverte par la page, avant le moteur
+	let actif = false;       // des programmes préparés attendent d'être repris
+	let fini = false;        // le démarrage est passé : on n'apprend plus, on ne reprend plus
+	const vus = [];          // ce que le jeu a demandé à ce lancement : [texte sommet, texte pixel, retours]
+	const extsVues = [];     // les extensions que le moteur a allumées à ce lancement
+	const tous = [];         // les fiches de shader qui gardent un texte (vidées quand le démarrage est passé)
+	let vusOctets = 0, enregistres = 0;
+	const infoShader = new WeakMap();   // shader du jeu -> { t: type, s: texte, i: place dans la liste apprise (-2 = pas cherchée), v: mis de côté (pas compilé) }
+	const infoProg = new WeakMap();     // programme du jeu -> { sh: [shaders attachés], simple, tf: retours demandés }
+	const alias = new WeakMap();        // programme du jeu -> programme préparé qui le remplace
+	const retour = new WeakMap();       // programme préparé -> programme du jeu
+	const entreeDe = new WeakMap();     // programme préparé -> sa fiche
+	let placeDe = null, attendus = null, parPaire = null, prepares = [], shadersPrepares = [];
+	let file = [], enVol = [], shaderDe = [], minuteur = 0;   // fiches pas encore parties, fiches en fabrication, shaders préparés par place, réveil
+	let brut = null;         // les vraies fonctions de l'image, avant nos crochets
+
+	function couper(pourquoi) {
+		if (!etat.coupe) console.warn('SIRA recettes coupées : ' + pourquoi);
+		etat.coupe = etat.coupe || String(pourquoi);
+		actif = false;
+	}
+	function copie(o) { try { return JSON.parse(JSON.stringify(o || null)); } catch (e) { return null; } }
+	/* Ouverture de l'image en avance : '' jamais d'écart ; 'a' un écart (réglages différents de ceux
+	 * retenus), on réapprend ; 'b' réappris ; 'c' deuxième écart : plus jamais en avance avec ce moteur. */
+	function ecart() {
+		try { const v = String(localStorage.getItem(TOT) || ''); return v.slice(0, MOTEUR.length + 1) === MOTEUR + ':' ? v.slice(MOTEUR.length + 1) : ''; } catch (e) { return 'c'; }
+	}
+	function noterEcart(v) { try { localStorage.setItem(TOT, MOTEUR + ':' + v); return ecart() === v; } catch (e) { return false; } }
+
+	/* La liste apprise au lancement d'avant, lue dès l'ouverture de la page. Moteur mis à jour (pas
+	 * encore de liste à son nom) : la liste du moteur d'avant sert une fois. Un programme n'est repris
+	 * que si ses deux textes sont exactement les mêmes, donc rien à craindre si le nouveau moteur les a
+	 * changés ; sans ça, le premier lancement après chaque mise à jour du moteur refaisait toute
+	 * l'attente (9 à 11 s chez yahya). */
+	caches.open(RESERVE).then(function (c) {
+		return c.match(CLE).then(function (r) {
+			if (r) return r.json();
+			return c.keys().then(function (ks) {
+				const dossier = CLE.replace(/[^/]*$/, '');
+				const autres = ks.filter(function (k) { return k.url.indexOf(dossier) === 0 && /^recettes-[^\/]*\.json$/.test(k.url.slice(dossier.length)); });
+				if (!autres.length) return null;
+				return c.match(autres[autres.length - 1]).then(function (r2) { return r2 ? r2.json() : null; }).then(function (d) {
+					if (d && typeof d.moteur === 'string' && d.moteur !== MOTEUR) heritee = true;
+					return d;
+				});
+			});
+		});
+	}).then(function (d) {
+		if (!d || d.v !== 1 || (d.moteur !== MOTEUR && !heritee) || !Array.isArray(d.srcs) || !Array.isArray(d.types) || !Array.isArray(d.progs) || !d.progs.length) { heritee = false; return; }
+		if (fini || etat.coupe) return;
+		appris = d;
+		etat.apprises = d.progs.length;
+		if (heritee) etat.heritee = d.moteur;   // pour les contrôles : la liste vient de ce moteur-là
+		if (g) { preparer(); return; }
+		// Le moteur n'a pas encore ouvert l'image : la page l'ouvre elle-même, avec les réglages qu'il
+		// avait demandés la dernière fois (même moteur), et lance la fabrication tout de suite.
+		const e = ecart();
+		if ((d.par || force) && d.attrs && (e === '' || e === 'b')) {
+			const c = document.getElementById('canvas');
+			if (c) {
+				parLaPage = true; etat.tot = true;
+				try { c.getContext('webgl2', d.attrs); } catch (x) { etat.tot = false; }
+				parLaPage = false;
+			}
+		}
+	}).catch(function () { /* pas de liste : on apprend */ });
+
+	try {
+		const vraiCtx = HTMLCanvasElement.prototype.getContext;
+		HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+			const c = vraiCtx.apply(this, arguments);
+			try {
+				if (c && type === 'webgl2' && this.id === 'canvas') {
+					if (!parLaPage && !attrsMoteur) {
+						attrsMoteur = copie(attrs) || {};
+						if (etat.tot && appris && JSON.stringify(attrsMoteur) !== JSON.stringify(appris.attrs)) {
+							// Image ouverte en avance avec d'autres réglages que ceux que le moteur demande (jamais
+							// vu) : on repart de zéro, une fois, sans ouverture en avance.
+							console.warn('SIRA recettes : réglages de l\'image différents de la dernière fois, la page se recharge');
+							if (noterEcart(ecart() === 'b' ? 'c' : 'a')) { try { location.reload(); } catch (x) { /* rien */ } }
+						}
+					}
+					if (!g && !etat.coupe) { g = c; brancher(); }
+				}
+			} catch (e) { couper('crochet : ' + e); }
+			return c;
+		};
+	} catch (e) { etat.coupe = 'crochet'; return; }
+
+	function fiche(p) { let f = infoProg.get(p); if (!f) { f = { sh: [], simple: true, tf: '' }; infoProg.set(p, f); } return f; }
+	// Les deux shaders d'un programme simple (un de sommets, un de pixels, textes connus), sinon null.
+	function paire(f) {
+		if (!f.simple || f.sh.length !== 2) return null;
+		const a = infoShader.get(f.sh[0]), b = infoShader.get(f.sh[1]);
+		if (!a || !b || a.s === null || b.s === null) return null;
+		if (a.t === SOMMET && b.t === PIXEL) return [a, b];
+		if (a.t === PIXEL && b.t === SOMMET) return [b, a];
+		return null;
+	}
+	// La place d'un texte dans la liste apprise (-1 : il n'y est pas).
+	function rang(d) {
+		if (d.i === -2) { const i = placeDe.get(d.s); d.i = i === undefined ? -1 : i; }
+		return d.i;
+	}
+	// Les shaders mis de côté d'un programme que le jeu fabrique finalement lui-même : compilés pour de bon.
+	function compilerPourDeBon(gl, f) {
+		for (let k = 0; k < f.sh.length; k++) { const d = infoShader.get(f.sh[k]); if (d && d.v) { d.v = false; brut.compileShader.call(gl, f.sh[k]); } }
+	}
+	function lacher(gl, p) {
+		const q = alias.get(p);
+		if (q === undefined) return;
+		alias.delete(p); retour.delete(q);
+		const e = entreeDe.get(q); if (e) e.fait = true;
+		brut.deleteProgram.call(gl, q);
+	}
+
+	function brancher() {
+		ext = g.getExtension('KHR_parallel_shader_compile');
+		if (!ext && !force) { etat.coupe = 'pas de fabrication en parallèle'; return; }
+		brut = { createShader: g.createShader, shaderSource: g.shaderSource, compileShader: g.compileShader, attachShader: g.attachShader, detachShader: g.detachShader,
+			createProgram: g.createProgram, linkProgram: g.linkProgram, deleteProgram: g.deleteProgram, deleteShader: g.deleteShader, getProgramParameter: g.getProgramParameter,
+			getShaderParameter: g.getShaderParameter, getShaderInfoLog: g.getShaderInfoLog, bindAttribLocation: g.bindAttribLocation, transformFeedbackVaryings: g.transformFeedbackVaryings,
+			getParameter: g.getParameter, useProgram: g.useProgram, getExtension: g.getExtension };
+		g.getExtension = function (nom) {
+			if (!fini && typeof nom === 'string' && extsVues.length < 80 && extsVues.indexOf(nom) < 0) extsVues.push(nom);
+			return brut.getExtension.call(this, nom);
+		};
+		g.createShader = function (type) {
+			const s = brut.createShader.call(this, type);
+			if (s && !fini) { const d = { t: type, s: null, i: -2, v: false }; infoShader.set(s, d); tous.push(d); }
+			return s;
+		};
+		g.shaderSource = function (s, texte) {
+			const d = infoShader.get(s);
+			if (d) {
+				if (d.v) { d.v = false; brut.compileShader.call(this, s); }   // nouveau texte sur un shader mis de côté (jamais vu)
+				d.s = fini ? null : String(texte); d.i = -2;
+			}
+			return brut.shaderSource.call(this, s, texte);
+		};
+		g.compileShader = function (s) {
+			const d = infoShader.get(s);
+			if (d) {
+				// Texte attendu par un programme déjà préparé : pas compilé une 2e fois (linkProgram tranche).
+				if (actif && d.s !== null && rang(d) >= 0 && attendus[d.i] > 0) { d.v = true; return; }
+				d.v = false;
+			}
+			return brut.compileShader.call(this, s);
+		};
+		g.getShaderParameter = function (s, quoi) {
+			if (quoi === COMPILE_STATUS) { const d = infoShader.get(s); if (d && d.v) return true; }
+			return brut.getShaderParameter.call(this, s, quoi);
+		};
+		g.getShaderInfoLog = function (s) { const d = infoShader.get(s); if (d && d.v) return ''; return brut.getShaderInfoLog.call(this, s); };
+		g.attachShader = function (p, s) { if (p && s) fiche(p).sh.push(s); return brut.attachShader.call(this, p, s); };
+		g.detachShader = function (p, s) { const f = p && infoProg.get(p); if (f) { const k = f.sh.indexOf(s); if (k >= 0) f.sh.splice(k, 1); } return brut.detachShader.call(this, p, s); };
+		g.bindAttribLocation = function (p) { if (p) fiche(p).simple = false; return brut.bindAttribLocation.apply(this, arguments); };
+		g.transformFeedbackVaryings = function (p, noms, mode) {
+			if (p) { const f = fiche(p); try { f.tf = JSON.stringify([Array.prototype.map.call(noms, String), Number(mode)]); } catch (e) { f.simple = false; } }
+			return brut.transformFeedbackVaryings.apply(this, arguments);
+		};
+		g.linkProgram = function (p) {
+			const f = p && infoProg.get(p);
+			if (f) {
+				lacher(this, p);   // lié une 2e fois (jamais vu) : on repart du programme du jeu
+				const deux = fini ? null : paire(f);
+				if (deux) {
+					etat.demandees++;
+					if (vus.length < MAX_PROGS && vusOctets < MAX_OCTETS) { vus.push([deux[0].s, deux[1].s, f.tf]); vusOctets += deux[0].s.length + deux[1].s.length; }
+					if (actif && rang(deux[0]) >= 0 && rang(deux[1]) >= 0) {
+						const l = parPaire.get(deux[0].i + '/' + deux[1].i + '/' + f.tf);
+						if (l && l.length) {
+							const e = l.shift();
+							e.pris = true; attendus[e.v]--; attendus[e.f]--;
+							if (!e.p) lancer(e);   // pas encore partie : elle part maintenant, c'est elle que le jeu attend
+							if (e.p) {
+								alias.set(p, e.p); retour.set(e.p, p);
+								etat.reprises++;
+								alimenter();   // les suivantes partent derrière elle, pendant que le jeu travaille
+								return;
+							}
+						}
+					}
+					// Pas dans la liste : noté pour comprendre (tailles des deux textes, textes connus ou non).
+					if (actif && etat.inconnus.length < 24) etat.inconnus.push([deux[0].s.length, deux[1].s.length, deux[0].i >= 0 ? 1 : 0, deux[1].i >= 0 ? 1 : 0, f.tf ? 1 : 0]);
+				}
+				compilerPourDeBon(this, f);
+			}
+			return brut.linkProgram.call(this, p);
+		};
+		g.getProgramParameter = function (p, quoi) {
+			const q = alias.get(p);
+			if (q === undefined) return brut.getProgramParameter.call(this, p, quoi);
+			const r = brut.getProgramParameter.call(this, q, quoi);
+			if (quoi === LINK_STATUS && !r && !this.isContextLost()) {
+				// Le programme préparé a raté (jamais vu) : le jeu fabrique le sien comme d'habitude.
+				etat.ratees++;
+				lacher(this, p);
+				const f = infoProg.get(p); if (f) compilerPourDeBon(this, f);
+				brut.linkProgram.call(this, p);
+				return brut.getProgramParameter.call(this, p, quoi);
+			}
+			return r;
+		};
+		g.useProgram = function (p) { const q = alias.get(p); return brut.useProgram.call(this, q === undefined ? p : q); };
+		g.deleteProgram = function (p) { if (p) lacher(this, p); return brut.deleteProgram.call(this, p); };
+		g.getParameter = function (quoi) {
+			const r = brut.getParameter.call(this, quoi);
+			if (quoi === CURRENT_PROGRAM && r) { const x = retour.get(r); if (x !== undefined) return x; }
+			return r;
+		};
+		// Tout ce qui interroge ou règle un programme déjà lié : c'est le programme préparé qui répond.
+		['getActiveAttrib', 'getActiveUniform', 'getAttribLocation', 'getProgramInfoLog', 'getUniform', 'getUniformLocation', 'validateProgram', 'getFragDataLocation', 'getUniformIndices',
+			'getActiveUniforms', 'getUniformBlockIndex', 'getActiveUniformBlockParameter', 'getActiveUniformBlockName', 'uniformBlockBinding', 'getTransformFeedbackVarying'].forEach(function (n) {
+			const v = g[n];
+			if (typeof v !== 'function') return;
+			g[n] = function (p) { const q = alias.get(p); if (q !== undefined) arguments[0] = q; return v.apply(this, arguments); };
+		});
+		try { g.canvas.addEventListener('webglcontextlost', function () { actif = false; fini = true; }); } catch (e) { /* rien */ }
+		// Filet : sans nouvelles du jeu (autre scène), le démarrage est considéré passé au bout de 4 min.
+		setTimeout(finir, 240000);
+		if (appris) preparer();
+	}
+
+	/* La fabrication en avance. D'abord les extensions que le moteur avait allumées (la carte graphique
+	 * range ses programmes sous une étiquette qui en dépend : mêmes extensions = même étiquette que ceux
+	 * du jeu). Puis les programmes partent dans l'ordre où le jeu les avait demandés, EN_VOL à la fois :
+	 * dès qu'un programme est fini le suivant part (alimenter, toutes les 8 ms et à chaque demande du
+	 * jeu). Un programme que le jeu demande avant son tour part tout de suite (lancer). */
+	function preparer() {
+		if (!g || !brut || !appris || etat.preparees || fini || etat.coupe) return;
+		const debut = performance.now();
+		try {
+			(Array.isArray(appris.exts) ? appris.exts : []).forEach(function (n) { if (typeof n === 'string' && !/lose_context/i.test(n)) brut.getExtension.call(g, n); });
+			const srcs = appris.srcs, types = appris.types;
+			placeDe = new Map(); attendus = []; parPaire = new Map();
+			for (let i = 0; i < srcs.length; i++) { placeDe.set(srcs[i], i); attendus.push(0); }
+			// Ce que le jeu a déjà fabriqué lui-même (liste lue en retard) n'est pas refait.
+			const deja = {};
+			vus.forEach(function (d) { const a = placeDe.get(d[0]), b = placeDe.get(d[1]); if (a !== undefined && b !== undefined) { const k = a + '/' + b + '/' + d[2]; deja[k] = (deja[k] || 0) + 1; } });
+			appris.progs.filter(function (pr) {
+				if (!Array.isArray(pr) || !(pr[0] >= 0 && pr[0] < srcs.length && pr[1] >= 0 && pr[1] < srcs.length) || types[pr[0]] !== SOMMET || types[pr[1]] !== PIXEL) return false;
+				if (typeof srcs[pr[0]] !== 'string' || typeof srcs[pr[1]] !== 'string') return false;
+				const k = pr[0] + '/' + pr[1] + '/' + (pr[2] || '');
+				if (deja[k] > 0) { deja[k]--; return false; }
+				return true;
+			}).slice(0, MAX_PROGS).forEach(function (pr) {
+				const e = { p: null, v: pr[0], f: pr[1], tf: pr[2] || '', pris: false, fait: false };
+				prepares.push(e); file.push(e);
+				attendus[pr[0]]++; attendus[pr[1]]++;
+				const k = pr[0] + '/' + pr[1] + '/' + (pr[2] || '');
+				let l = parPaire.get(k); if (!l) { l = []; parPaire.set(k, l); }
+				l.push(e);
+			});
+		} catch (e) { couper('préparation : ' + e); }
+		actif = prepares.length > 0 && !etat.coupe;
+		etat.preparees = prepares.length;
+		etat.lancees = Math.round(performance.now() - t0);
+		alimenter();
+		etat.envoi = Math.round(performance.now() - debut);
+	}
+	// Demande à la carte graphique la fabrication d'une fiche (sans attendre la réponse).
+	function lancer(e) {
+		try {
+			const shader = function (i) {
+				if (!shaderDe[i]) { const s = brut.createShader.call(g, appris.types[i]); brut.shaderSource.call(g, s, appris.srcs[i]); brut.compileShader.call(g, s); shaderDe[i] = s; shadersPrepares.push(s); }
+				return shaderDe[i];
+			};
+			const tf = e.tf ? JSON.parse(e.tf) : null;
+			const p = brut.createProgram.call(g);
+			brut.attachShader.call(g, p, shader(e.v)); brut.attachShader.call(g, p, shader(e.f));
+			if (tf) brut.transformFeedbackVaryings.call(g, p, tf[0], tf[1]);
+			brut.linkProgram.call(g, p);
+			e.p = p; entreeDe.set(p, e); enVol.push(e);
+		} catch (x) { couper('préparation : ' + x); }
+	}
+	/* Garde EN_VOL programmes en fabrication : ceux qui sont finis sortent, les suivants partent. Quand
+	 * tout est fini, la seconde est notée dans la boîte noire (« recettes »). Ne bloque jamais : la
+	 * question « fini ? » (COMPLETION_STATUS_KHR) ne fait pas attendre. */
+	function alimenter() {
+		if (fini || !actif || !g || !brut || g.isContextLost()) return;
+		try {
+			for (let k = enVol.length - 1; k >= 0; k--) {
+				const e = enVol[k];
+				if (e.fait || !ext || brut.getProgramParameter.call(g, e.p, ext.COMPLETION_STATUS_KHR)) { e.fait = true; enVol.splice(k, 1); }
+			}
+			let partis = 0;
+			while (enVol.length < EN_VOL && file.length && actif) { const e = file.shift(); if (!e.p && !e.pris) { lancer(e); partis++; } }
+			if (partis) g.flush();
+		} catch (x) { couper('préparation : ' + x); return; }
+		if (!actif) return;
+		if (file.length || enVol.length) {
+			if (!minuteur) minuteur = setTimeout(function () { minuteur = 0; alimenter(); }, 8);
+			return;
+		}
+		if (etat.pretes < 0) {
+			etat.pretes = Math.round(performance.now() - t0);
+			try { window.siraBoiteNote('recettes'); } catch (x) { /* rien */ }
+			console.log('SIRA recettes : ' + prepares.length + ' programmes préparés en avance, prêts à ' + (etat.pretes / 1000).toFixed(1) + ' s');
+		}
+	}
+
+	/* La liste de ce lancement, gardée pour le suivant. Juste après le démarrage (dernier = false) on ne
+	 * l'écrit que s'il y a du nouveau ; à la fin (dernier = true), dès qu'elle diffère de la liste apprise.
+	 * Écrite par un ouvrier (Worker) : la page ne fait que lui confier les textes. */
+	function enregistrer(dernier) {
+		try {
+			if (!g || !brut || !vus.length || vus.length === enregistres || !attrsMoteur) return;
+			const a = appris;
+			if (a) {
+				const pl = placeDe || (function () { const m = new Map(); a.srcs.forEach(function (s, i) { m.set(s, i); }); return m; }());
+				const cles = vus.map(function (d) { const x = pl.get(d[0]), y = pl.get(d[1]); return (x === undefined || y === undefined) ? '' : x + '/' + y + '/' + d[2]; });
+				const reglages = !!a.par === !!ext && JSON.stringify(a.attrs) === JSON.stringify(attrsMoteur) && JSON.stringify(a.exts || []) === JSON.stringify(extsVues);
+				const suite = a.progs.length === cles.length && cles.every(function (c, k) { const pr = a.progs[k]; return c !== '' && c === pr[0] + '/' + pr[1] + '/' + (pr[2] || ''); });
+				if (reglages && suite && !heritee) { enregistres = vus.length; return; }
+				if (reglages && !dernier && !heritee) {
+					const compte = {};
+					a.progs.forEach(function (pr) { const k = pr[0] + '/' + pr[1] + '/' + (pr[2] || ''); compte[k] = (compte[k] || 0) + 1; });
+					if (cles.every(function (c) { if (c === '' || !(compte[c] > 0)) return false; compte[c]--; return true; })) return;   // rien de nouveau
+				}
+			}
+			enregistres = vus.length;
+			const place = new Map(), srcs = [], types = [];
+			const rg = function (texte, type) { let i = place.get(texte); if (i === undefined) { i = srcs.length; srcs.push(texte); types.push(type); place.set(texte, i); } return i; };
+			const progs = vus.map(function (d) { const pr = [rg(d[0], SOMMET), rg(d[1], PIXEL)]; if (d[2]) pr.push(d[2]); return pr; });
+			// Avant la fin, la liste garde aussi ce qui était préparé et pas encore demandé (les programmes de
+			// l'entrée dans le jeu) : fermer la page tôt ne les fait pas oublier.
+			if (!dernier && a) prepares.forEach(function (e) { if (!e.pris && progs.length < MAX_PROGS) { const pr = [rg(a.srcs[e.v], SOMMET), rg(a.srcs[e.f], PIXEL)]; if (e.tf) pr.push(e.tf); progs.push(pr); } });
+			const dossier = CLE.replace(/[^/]*$/, '');
+			const code = 'onmessage = function (e) { var d = e.data; caches.open(d.r).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return (k.url !== d.u && k.url.indexOf(d.d) === 0 && /^recettes-[^\\/]*\\.json$/.test(k.url.slice(d.d.length))) ? c.delete(k) : null; })); }).then(function () { return c.put(d.u, new Response(JSON.stringify(d.o), { headers: { "Content-Type": "application/json" } })); }); }).then(function () { postMessage(1); }, function (x) { postMessage(String(x)); }); };';
+			const o = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+			o.onmessage = function (e) {
+				o.terminate();
+				if (e.data !== 1) { console.warn('SIRA recettes : ' + e.data); return; }
+				console.log('SIRA recettes : ' + progs.length + ' programmes retenus pour le prochain lancement');
+				etat.retenues = progs.length;
+				heritee = false;   // la liste est maintenant au nom de ce moteur (celle du moteur d'avant vient d'être effacée)
+				if (ecart() === 'a') noterEcart('b');
+			};
+			o.onerror = function () { o.terminate(); };
+			o.postMessage({ r: RESERVE, u: CLE, d: dossier, o: { v: 1, moteur: MOTEUR, quand: Date.now(), par: !!ext, attrs: attrsMoteur, exts: extsVues.slice(), srcs: srcs, types: types, progs: progs } });
+		} catch (e) { console.warn('SIRA recettes : ' + e); }
+	}
+	// Le démarrage est passé : on garde la liste, on rend ce qui a été préparé pour rien.
+	function finir() {
+		if (fini) return;
+		enregistrer(true);
+		fini = true; actif = false;
+		try {
+			if (g && brut && !g.isContextLost()) {
+				for (let k = 0; k < prepares.length; k++) { if (!prepares[k].pris && prepares[k].p) { prepares[k].fait = true; brut.deleteProgram.call(g, prepares[k].p); } }
+				for (let k = 0; k < shadersPrepares.length; k++) brut.deleteShader.call(g, shadersPrepares[k]);
+			}
+		} catch (e) { /* rien */ }
+		for (let k = 0; k < tous.length; k++) tous[k].s = null;
+		tous.length = 0; vus.length = 0;
+		if (minuteur) { clearTimeout(minuteur); minuteur = 0; }
+		prepares = []; shadersPrepares = []; file = []; enVol = []; shaderDe = []; placeDe = null; attendus = null; parPaire = null; appris = null;
+	}
+	// Le jeu est prêt (écran titre affiché) : appelé par siraChargement(-1).
+	let pretVu = false;
+	window.siraRecettesPret = function () {
+		if (pretVu) return;
+		pretVu = true;
+		try { if (etat.preparees || etat.demandees) window.siraBoiteNote('rc', etat.reprises + '/' + etat.demandees + '/' + etat.preparees); } catch (e) { /* rien */ }
+		console.log('SIRA recettes : ' + etat.reprises + ' reprises sur ' + etat.demandees + ' demandées (' + etat.preparees + ' préparées' + (etat.coupe ? ', coupé : ' + etat.coupe : '') + ')');
+		setTimeout(function () { enregistrer(false); }, 5000);
+		setTimeout(finir, 90000);
+	};
+}());
+
 /* BOÎTE NOIRE (2026-11-21). yahya dit que ça rame, et les mesures prises dans une fenêtre pilotée
  * à distance étaient fausses : Chrome ne rafraîchit une fenêtre qui n'est pas devant qu'une ou
  * deux fois par seconde (même un simple carré de couleur), donc on y lisait 2 à 6 images/s quel
@@ -210,7 +628,7 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 			localStorage.setItem(CLE, JSON.stringify(la));
 		} catch (e) { /* plein : tant pis */ }
 	}
-	window.siraBoiteNote = function (quoi) { if (!(quoi in s.n)) { s.n[quoi] = Math.round((performance.now() - t0) / 100) / 10; garder(); } };
+	window.siraBoiteNote = function (quoi, valeur) { if (!(quoi in s.n)) { s.n[quoi] = valeur === undefined ? Math.round((performance.now() - t0) / 100) / 10 : valeur; garder(); } };
 
 	// Temps de calcul du jeu par image : tout ce que le moteur fait dans son tour d'image.
 	const vraiRaf = window.requestAnimationFrame.bind(window);
@@ -359,46 +777,92 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 		return [recu, total];
 	};
 	/* UN seul chargement (yahya, 2026-11-19 : plus d'écran noir « La Mecque se construit… » après
-	 * Godot). Cette page reste affichée jusqu'à ce que le jeu soit prêt : téléchargement = 0 à 80 %
-	 * de la barre, puis le jeu (scripts/chapitre1.gd, _page_chargement) envoie sa construction,
-	 * 80 à 100 %. Le jeu la rappelle plus tard s'il doit encore attendre (reprise en ville). -1 = cacher. */
+	 * Godot) et UNE seule échelle (yahya, 2026-12-08 : « la barre est à 90 et il te dit 40… elle
+	 * revient et repart »). La barre va de 0 à 100 une seule fois par chargement et ne recule jamais ;
+	 * le chiffre écrit par le jeu EST la place de la barre.
+	 * Au premier chargement, le téléchargement prend le début de la barre : 8 % si tout est déjà dans
+	 * le téléphone, jusqu'à 70 % s'il faut tout télécharger (part()). Le jeu (scripts/chapitre1.gd,
+	 * _page_chargement) lit où la barre en est (siraBarre) et continue de là jusqu'à 100.
+	 * Plus tard (voyage, chapitre choisi) : un chargement = une barre qui repart de 0. -1 = cacher. */
 	let jeu = null, premier = true, cache = null, barreMax = 0;
+	function barre(p, dUnCoup, lent) {
+		barreMax = Math.max(barreMax, Math.min(100, p));
+		plein.style.transition = dUnCoup ? 'none' : (lent ? 'transform ' + lent + 's cubic-bezier(.2,.6,.4,1)' : '');
+		plein.style.transform = 'translateX(' + (barreMax - 100).toFixed(1) + '%)';
+		if (dUnCoup) { void plein.offsetWidth; plein.style.transition = ''; }
+	}
+	window.siraBarre = function () { return premier ? barreMax : 0; };
 	window.siraChargement = function (pct, txt) {
 		const st = document.getElementById('status');
 		if (!st) return;
 		clearTimeout(cache);
 		if (pct < 0) {
 			window.siraBoiteNote('pret');
+			try { window.siraRecettesPret(); } catch (e) { /* rien */ }
+			// Le chargement est fini : la barre part pleine (le jeu s'arrête à 99 tant qu'il reste une image à dessiner).
+			if (jeu !== null) { barre(100); texte.textContent = texte.textContent.replace(/\d+ %$/, '100 %'); }
 			jeu = null;
 			premier = false;
-			barreMax = 0;
 			st.style.transition = 'opacity .45s ease';
 			st.style.opacity = '0';
 			st.style.pointerEvents = 'none';
-			cache = setTimeout(function () { st.style.display = 'none'; }, 480);
+			cache = setTimeout(function () { st.style.display = 'none'; barreMax = 0; barre(0, true); }, 480);
 			return;
 		}
+		// Un nouveau chargement, plus tard dans la partie : la barre repart de 0, d'un coup (jamais en marche arrière).
+		if (jeu === null && !premier) { barreMax = 0; barre(0, true); }
+		if (jeu === null) window.siraBoiteNote('jeu');
 		jeu = pct;
 		st.style.display = 'flex';
 		st.style.opacity = '1';
 		st.style.pointerEvents = 'auto';
-		const cible = premier ? 80 + 0.2 * pct : pct;
-		barreMax = Math.max(barreMax, Math.min(100, cible));
-		plein.style.width = barreMax.toFixed(1) + '%';
+		barre(pct);
 		texte.textContent = txt || 'Préparation…';
 		note.textContent = '';
 	};
 	window.siraChargementVu = function () { return jeu !== null || !premier; };
+	/* Part de la barre prise par le téléchargement du départ : ce qui sort de la réserve du
+	 * navigateur arrive en un instant et ne compte presque pas. Quand le joueur reprend en ville (ou
+	 * suit un lien ?depuis=…), le même chargement attendra aussi le campement et La Mecque : s'il
+	 * faut les télécharger, le départ n'est qu'une petite part du tout. */
+	function part() {
+		let reseau = 0, total = 0, suite = 0;
+		Object.keys(GODOT_CONFIG.fileSizes).forEach(function (n) {
+			const p = poids[n] || tailles[n];
+			total += p;
+			if (!(suivi[n] && suivi[n].reserve)) reseau += p;
+		});
+		if (repriseAttendue()) {
+			[window.SIRA_CAMP, window.SIRA_VILLE].forEach(function (n) { if (n && tailles[n] > 0 && !dedans[n]) suite += tailles[n]; });
+		}
+		return total > 0 ? 8 + 62 * (reseau / total) * (reseau / Math.max(1, reseau + suite)) : 8;
+	}
+	/* Le jeu note ici si le prochain lancement reprendra en ville (scripts/chapitre1.gd, _save_game). */
+	function repriseAttendue() {
+		const d = /(?:^|[?&])depuis=([^&#]*)/.exec(location.search);
+		if (d) return d[1] !== 'debut' && d[1] !== 'pote';
+		try { return localStorage.getItem('sira-reprise') === '1'; } catch (e) { return false; }
+	}
+	/* Tout le départ est reçu (appelé juste avant de lancer le moteur) : le moteur démarre, 2 à 5 s
+	 * sans nouvelles de lui. La barre avance doucement de 6 points, sans chiffre ; le jeu repart de là. */
+	let demarre = false;
+	window.siraDepartRecu = function () {
+		if (demarre || jeu !== null || !premier || window.siraPauseOnglet) return;
+		demarre = true;
+		window.siraBoiteNote('recu');
+		texte.textContent = 'Démarrage du jeu…';
+		note.textContent = '';
+		barre(part());
+		barre(part() + 6, false, 5);
+	};
 	function afficher() {
 		if (!texte.isConnected || jeu !== null || !premier || window.siraPauseOnglet) return;
 		const pr = window.siraProgres();
 		if (pr[1] <= 0) return;
-		barreMax = Math.max(barreMax, 80 * pr[0] / pr[1]);
-		plein.style.width = barreMax.toFixed(1) + '%';
 		if (pr[0] >= pr[1]) {
-			texte.textContent = 'Démarrage du jeu…';
-			note.textContent = '';
+			window.siraDepartRecu();
 		} else {
+			barre(part() * pr[0] / pr[1]);
 			texte.textContent = 'Téléchargement : ' + (pr[0] / 1e6).toFixed(0) + ' Mo sur ' + (pr[1] / 1e6).toFixed(0) + ' Mo';
 			note.textContent = Date.now() - lent < 6000 ? 'Connexion lente… je reprends là où ça s\'est arrêté.' : '';
 		}
@@ -408,7 +872,7 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 	function solide(url, nom, signalDehors) {
 		const total = tailles[nom];
 		const wasm = /\.wasm$/.test(nom);
-		const st = suivi[nom] = { recu: 0, reprises: 0 };
+		const st = suivi[nom] = { recu: 0, reprises: 0, t0: 0, t1: 0 };
 		let lecteur = null, ctrl = null, sauter = 0, fini = false;
 		if (signalDehors) signalDehors.addEventListener('abort', function () { fini = true; try { ctrl && ctrl.abort(); } catch (e) { /* rien */ } });
 
@@ -469,6 +933,8 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 							if (!v.length) continue;
 						}
 						st.recu += v.length;
+						st.t1 = performance.now();
+						if (!st.t0) st.t0 = st.t1;
 						c.enqueue(v);
 						return;
 					} catch (e) {
@@ -488,19 +954,97 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 		return new Response(flux, { status: 200, headers: { 'Content-Type': wasm ? 'application/wasm' : 'application/octet-stream', 'Content-Length': String(total) } });
 	}
 
-	/* Réserve du navigateur (Cache Storage) : le moteur et le paquet de départ, une fois reçus
-	 * en entier, y sont rangés sous leur nom. À la visite suivante ils en sortent sans réseau.
-	 * (Le 2e paquet est déjà gardé par le jeu dans user://, voir _paquet_ville.) */
+	/* Réserve du navigateur (Cache Storage) : le moteur, le paquet de départ, le campement et La
+	 * Mecque, une fois reçus en entier, y sont rangés sous leur nom. À la visite suivante ils en
+	 * sortent sans réseau. (Jusqu'au 2026-12-08 La Mecque était gardée par le jeu dans user:// :
+	 * 78 Mo relus à chaque lancement avant même que le moteur démarre, voir _paquet_ville.) */
 	const RESERVE = 'sira-fichiers-1';
 	const garder = {};
 	Object.keys(GODOT_CONFIG.fileSizes).forEach(function (n) { garder[n] = true; });
-	if (window.SIRA_CAMP) garder[window.SIRA_CAMP] = true;   // le campement, téléchargé juste après le départ
-	if (window.SIRA_CAMP_LEGER) garder[window.SIRA_CAMP_LEGER] = true;
+	['SIRA_CAMP', 'SIRA_CAMP_LEGER', 'SIRA_VILLE', 'SIRA_VILLE_LEGER'].forEach(function (k) { if (window[k]) garder[window[k]] = true; });
 	const reserve = ('caches' in window) ? caches.open(RESERVE).catch(function () { return null; }) : Promise.resolve(null);
+	const dedans = {};   // ce que la réserve contient déjà (lu une fois, au lancement)
 	reserve.then(function (c) {
 		// Ménage : les fichiers des anciennes versions sortent de la réserve.
-		if (c) c.keys().then(function (ks) { ks.forEach(function (k) { if (!garder[decodeURIComponent(k.url.split('/').pop())]) c.delete(k); }); });
+		if (c) c.keys().then(function (ks) { ks.forEach(function (k) { const n = decodeURIComponent(k.url.split('/').pop()); if (!garder[n]) c.delete(k); else if (k.url === new URL(n, location.href).href) dedans[n] = true; }); });
 	});
+	/* Ce qu'il reste à télécharger par le réseau pour le campement et pour La Mecque (octets), et le
+	 * débit (Mbit/s) : celui du paquet en route, mesuré en direct, sinon le dernier connu, sinon celui
+	 * du départ, 0 si on ne sait pas. Le jeu s'en sert pour que la barre avance au rythme du vrai
+	 * temps d'attente. */
+	let debitConnu = 0;
+	window.siraReste = function () {
+		const t = performance.now();
+		function r(nom) {
+			if (!nom || !(tailles[nom] > 0)) return 0;
+			const p = suivi[nom];
+			if (p && !p.reserve && p.t0 && p.recu > 1e6) {
+				const fin = p.recu >= tailles[nom] ? p.t1 : t;
+				if (fin - p.t0 > 400) debitConnu = p.recu * 8 / 1000 / (fin - p.t0);
+			}
+			if (p) return p.reserve ? 0 : Math.max(0, tailles[nom] - p.recu);
+			return dedans[nom] ? 0 : tailles[nom];
+		}
+		const camp = r(window.SIRA_CAMP), ville = r(window.SIRA_VILLE);
+		return camp + '|' + ville + '|' + (debitConnu || departDebit || window.siraDebit()).toFixed(1);
+	};
+	/* L'onglet a-t-il été visible pendant tout le chargement ? (Caché, le navigateur met le jeu au
+	 * ralenti : les durées mesurées ne valent rien, le jeu ne les retient pas.) */
+	let cacheVu = document.hidden;
+	document.addEventListener('visibilitychange', function () { if (document.hidden) cacheVu = true; });
+	window.siraOngletVu = function () { return !cacheVu; };
+	/* Un paquet déjà dans la réserve est lu HORS du fil du jeu (un Worker) : lu par la page, il
+	 * n'avançait que quand le jeu lui laissait la main, et La Mecque (78 Mo) arrivait plus d'une
+	 * seconde après la fin du campement alors qu'elle était déjà dans le téléphone (2026-12-08).
+	 * Rend le paquet (ArrayBuffer), ou null s'il n'y est pas ou si le navigateur ne sait pas faire :
+	 * la page le lit alors comme avant (deposer). */
+	let lecteur = null;
+	const lectures = {};
+	/* L'ouvrier de la réserve (un Worker) : il lit un paquet déjà rangé et range un paquet qui vient
+	 * d'arriver, hors du fil du jeu. null si le navigateur ne sait pas faire. */
+	function ouvrier() {
+		if (lecteur || typeof Worker !== 'function') return lecteur;
+		const code = 'onmessage = function (e) { var d = e.data; if (d.ranger) { caches.open(d.reserve).then(function (c) { return c.put(d.url, new Response(d.buf, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(d.buf.byteLength), "X-Sira-Taille": String(d.buf.byteLength) } })); }).then(function () { postMessage({ nom: d.nom, range: true }); }, function (x) { postMessage({ nom: d.nom, range: false, err: String(x) }); }); return; } caches.open(d.reserve).then(function (c) { return c.match(d.url); }).then(function (r) { if (!r || +r.headers.get("X-Sira-Taille") !== d.taille) throw new Error("absent"); return r.arrayBuffer(); }).then(function (b) { if (b.byteLength !== d.taille) throw new Error("incomplet"); postMessage({ nom: d.nom, buf: b }, [b]); }).catch(function (x) { postMessage({ nom: d.nom, buf: null, err: String(x) }); }); };';
+		lecteur = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+		const rendre = function (n, buf) { const f = lectures[n]; delete lectures[n]; if (f) f(buf); };
+		lecteur.onmessage = function (e) {
+			const d = e.data;
+			if (d.range !== undefined) {
+				if (d.range) dedans[d.nom] = true; else console.warn('SIRA réserve ' + d.nom + ' : ' + d.err);
+				return;
+			}
+			rendre(d.nom, d.buf || null);
+		};
+		lecteur.onerror = function () { Object.keys(lectures).forEach(function (n) { rendre(n, null); }); };
+		return lecteur;
+	}
+	window.siraLireReserve = function (nom) {
+		return new Promise(function (ok) {
+			if (!dedans[nom] || !garder[nom]) { ok(null); return; }
+			try {
+				const o = ouvrier();
+				if (!o) { ok(null); return; }
+				lectures[nom] = function (buf) {
+					if (buf) {
+						suivi[nom] = { recu: tailles[nom], reprises: 0, reserve: true };
+						console.log('SIRA ' + nom + ' : déjà dans le téléphone');
+					}
+					ok(buf);
+				};
+				o.postMessage({ nom: nom, url: new URL(nom, location.href).href, taille: tailles[nom], reserve: RESERVE });
+				// Filet : pas de réponse en 20 s → lecture habituelle.
+				setTimeout(function () { if (lectures[nom]) { delete lectures[nom]; ok(null); } }, 20000);
+			} catch (e) { ok(null); }
+		});
+	};
+	/* Un paquet illisible (réserve abîmée) : on l'oublie, le prochain essai le retélécharge
+	 * (scripts/chapitre1.gd, _paquet_ville ; avant, le jeu effaçait sa copie dans user://). */
+	window.siraOublier = function (nom) {
+		if (!nom) return;
+		delete dedans[nom];
+		delete suivi[nom];
+		reserve.then(function (c) { return c && c.delete(nom); }).catch(function () { /* rien */ });
+	};
 	function depuisReserve(nom) {
 		if (!garder[nom]) return Promise.resolve(null);
 		return reserve.then(function (c) {
@@ -526,7 +1070,33 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 		return new Response(deux[0], { status: 200, headers: rep.headers });
 	}
 
+	/* Les paquets de décor (campement, La Mecque) : au moment de les déposer à côté du jeu (deposer),
+	 * la page les a en entier dans sa mémoire. Une fois déposés, elle les confie à l'ouvrier de la
+	 * réserve, qui les range d'un bloc sur son propre fil. Recopiés au fil du téléchargement
+	 * (versReserve), ils n'avançaient que quand le jeu rendait la main : pendant qu'il construit le
+	 * monde, La Mecque (78 Mo) mettait des minutes à être rangée, et un onglet fermé avant la fin la
+	 * retéléchargeait au lancement suivant ; rangés d'un bloc par la page elle-même, ils arrêtaient le
+	 * jeu deux à trois secondes (2026-12-08). */
+	window.siraPaquet = function (nom) {
+		// Le paquet, sans copie au fil de l'eau : depuis la réserve, sinon par le réseau (reprise si ça coupe).
+		return depuisReserve(nom).then(function (r) { return r || solide(new URL(nom, location.href).href, nom); });
+	};
+	window.siraGarder = function (nom, buf) {
+		if (!garder[nom] || !buf || buf.byteLength !== tailles[nom] || (suivi[nom] && suivi[nom].reserve)) return;
+		try {
+			// Le paquet est déjà copié à côté du jeu : la page n'en a plus besoin, il part chez l'ouvrier sans copie.
+			const o = ouvrier();
+			if (o) { o.postMessage({ ranger: 1, nom: nom, url: new URL(nom, location.href).href, buf: buf, reserve: RESERVE }, [buf]); return; }
+		} catch (e) { /* pas d'ouvrier : la page le range elle-même, ci-dessous */ }
+		if (!buf.byteLength) return;
+		reserve.then(function (c) {
+			return c && c.put(nom, new Response(buf, { headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(buf.byteLength), 'X-Sira-Taille': String(buf.byteLength) } }));
+		}).then(function (fait) { if (fait !== null) dedans[nom] = true; }).catch(function (e) { console.warn('SIRA réserve ' + nom + ' : ' + e); });
+	};
+
 	/* Débit réellement mesuré pendant le départ (Mbit/s), 0 si tout venait de la réserve. */
+	let departDebit = 0;
+	window.siraDepartDebit = function () { departDebit = window.siraDebit(); return departDebit; };
 	window.siraDebit = function () {
 		let o = 0;
 		Object.keys(GODOT_CONFIG.fileSizes).forEach(function (n) { if (suivi[n] && !suivi[n].reserve) o += (poids[n] || tailles[n]) * Math.min(1, suivi[n].recu / tailles[n]); });
@@ -591,7 +1161,9 @@ const engine = new Engine(GODOT_CONFIG);
 	const attente = [engine.init(exe), engine.preloadFile(pack, pack)];
 	if (window.SIRA_TENTE) attente.push(engine.preloadFile(window.SIRA_TENTE, 'sira-tente.pck'));
 	Promise.all(attente).then(function () {
-		campement();
+		window.siraDepartDebit();
+		campement();   // d'abord : il choisit les paquets (normaux ou légers), la barre en tient compte
+		window.siraDepartRecu();
 		return engine.start({ args: ['--main-pack', pack].concat(GODOT_CONFIG.args || []) });
 	}).then(function () {
 		// La page reste jusqu'à ce que le jeu dise qu'il est prêt (siraChargement(-1)). Filet : si le
@@ -621,26 +1193,46 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 	function campement() {
 		paquets();
-		const nom = window.SIRA_CAMP;
-		if (!nom) return;
-		const d = window.siraCamp = { recu: 0, total: (window.SIRA_TAILLES || {})[nom] || 0, pret: false };
+		deposer(window.SIRA_CAMP, 'sira-camp.pck', 'siraCamp', 'campement arrivé');
+	}
+	/* Un paquet de décor : téléchargé par la page (reprise si le réseau coupe, réserve du navigateur),
+	 * puis déposé à côté du jeu sous un nom fixe. Le jeu regarde window[etat] : { recu, total, pret }. */
+	function deposer(nom, fichier, etat, dit) {
+		if (!nom || window[etat]) return;
+		const d = window[etat] = { recu: 0, total: (window.SIRA_TAILLES || {})[nom] || 0, pret: false };
 		const suivre = setInterval(function () { const p = window.siraSuivi && window.siraSuivi(nom); if (p) d.recu = p.recu; }, 200);
-		(function essai(n) {
-			fetch(nom).then(function (r) {
+		function poser(buf) {
+			engine.copyToFS(fichier, buf);
+			clearInterval(suivre);
+			d.recu = d.total;
+			d.pret = true;
+			console.log('SIRA ' + dit + ' (' + (buf.byteLength / 1e6).toFixed(0) + ' Mo)');
+		}
+		function essai(n) {
+			(window.siraPaquet ? window.siraPaquet(nom) : fetch(nom)).then(function (r) {
 				if (!r.ok) throw new Error('HTTP ' + r.status);
 				return r.arrayBuffer();
 			}).then(function (buf) {
-				engine.copyToFS('sira-camp.pck', buf);
-				clearInterval(suivre);
-				d.recu = d.total;
-				d.pret = true;
-				console.log('SIRA campement arrivé (' + (buf.byteLength / 1e6).toFixed(0) + ' Mo)');
+				poser(buf);
+				// Rangé dans la réserve d'un bloc, une fois déposé (siraGarder) : jamais deux dépôts pour un souci de réserve.
+				try { if (window.siraGarder) window.siraGarder(nom, buf); } catch (e) { console.warn('SIRA réserve ' + nom + ' : ' + e); }
 			}).catch(function (e) {
-				console.warn('SIRA campement : ' + e + ' (nouvel essai)');
+				console.warn('SIRA ' + fichier + ' : ' + e + ' (nouvel essai)');
 				setTimeout(function () { essai(n + 1); }, Math.min(1000 * (n + 1), 8000));
 			});
-		}(0));
+		}
+		// Déjà dans la réserve : lu hors du fil du jeu (siraLireReserve) ; sinon, ou au moindre souci, comme avant.
+		(window.siraLireReserve ? window.siraLireReserve(nom) : Promise.resolve(null)).then(function (buf) {
+			if (buf) {
+				try { poser(buf); return; } catch (e) { console.warn('SIRA ' + fichier + ' : ' + e + ' (lecture habituelle)'); }
+			}
+			essai(0);
+		}, function () { essai(0); });
 	}
+	/* La Mecque (78 Mo) : demandée par le jeu dès que le campement est arrivé (chapitre1.gd,
+	 * _ville_demander), pour qu'elle se télécharge pendant que le campement se construit. Avant, le
+	 * jeu la recopiait deux fois dans sa propre mémoire puis dans user:// (IndexedDB). */
+	window.siraVilleDemande = function () { deposer(window.SIRA_VILLE, 'sira-ville.pck', 'siraVille', 'La Mecque arrivée'); };
 }());
 		</script>
 	</body>
