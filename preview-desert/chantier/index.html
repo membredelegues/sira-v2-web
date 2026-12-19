@@ -1,0 +1,24 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sira · Le chantier de la Kaaba</title>
+<style>
+*{box-sizing:border-box}body{background:#211814;color:#fff4db;font:16px/1.5 system-ui;margin:32px auto;padding:0 4vw;max-width:1280px}h1{font:normal clamp(32px,5vw,56px) Georgia;margin:8px 0}main{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}img{width:100%;display:block;border-radius:10px}a,small{color:#ffd68b}small{letter-spacing:2px}button{color:inherit;background:#382921;border:2px solid transparent;cursor:pointer;border-radius:12px;padding:8px;font:inherit}button[aria-pressed=true]{border-color:#f5bc65;color:#ffd68b}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0}nav button{padding:9px 16px}nav a{margin-left:auto}p{max-width:80ch}main button{padding:4px 4px 8px}main img{margin-bottom:5px}@media(max-width:620px){main{grid-template-columns:repeat(2,1fr)}nav a{margin:0}body{font-size:14px}}</style>
+<small>SIRA &nbsp; / &nbsp; ÉTUDE DE DÉCOR</small><h1>Le chantier de la Kaaba</h1>
+<p>Six cadrages dans Godot. Choisis un angle puis bascule entre les deux versions sans déplacer la caméra.</p>
+<nav><button id="k">A · Tenture actuelle</button><button id="p">B · Pierre apparente</button><button id="c">C · Tenture de côté</button></nav>
+<nav><button id="a">Sans les poèmes</button><button id="b">Avec les poèmes</button><a id="lien" target="_blank">Voir en plein format ↗</a></nav>
+<a id="grand" target="_blank"><img id="vue" alt="Vue du chantier"></a>
+<h2 id="titre"></h2><main></main>
+<p>Les angles de détail et de profil suivent la face ornée. Le décor est isolé des personnages et de l’interface.</p><p>Les trois étoffes sont une interprétation du récit d’Ibn ʿAbd Rabbih. Leur présence pendant les travaux n’est pas établie. Les vers proviennent des odes de Ṭarafa, Zuhayr et Labīd.</p>
+<details><summary>Lire le sens des vers et consulter les sources</summary>
+<p>Ṭarafa évoque les nouvelles que les jours à venir apporteront. Zuhayr dit que les traits de caractère que l’on pense cacher finissent par se voir. Labīd compare les vestiges dégagés par les eaux à un écrit dont la plume ravive les lignes.</p>
+<p><a href="https://github.com/OpenITI/0350AH/blob/master/data/0328IbnCabdRabbih/0328IbnCabdRabbih.CiqdFarid/0328IbnCabdRabbih.CiqdFarid.Shamela0023789-ara1.completed#L42752">Ibn ʿAbd Rabbih, al-ʿIqd al-farīd, VI</a> · <a href="https://github.com/OpenITI/0500AH/blob/master/data/0486IbnAhmadZuzani/0486IbnAhmadZuzani.SharhMucallaqat/0486IbnAhmadZuzani.SharhMucallaqat.Shamela0011253-ara1">Commentaire d’al-Zawzanī</a></p></details>
+<script>
+const plans={place:'Depuis la place',angle:'Trois quarts',haut:'Vue en hauteur',detail:'Détail du tissu',profil:'Profil',dos:'Arrière'};
+let id='angle',v=1,style='c';const el=x=>document.getElementById(x);
+el('k').onclick=()=>{style='k';voir()};el('p').onclick=()=>{style='p';voir()};
+el('c').onclick=()=>{style='c';voir()};function voir(){el('c').setAttribute('aria-pressed',style==='c');
+el('k').setAttribute('aria-pressed',style==='k');el('p').setAttribute('aria-pressed',style==='p');
+el('titre').textContent=plans[id];el('vue').src=el('lien').href=el('grand').href=style+'-'+id+v+'.jpg';
+el('a').setAttribute('aria-pressed',!v);el('b').setAttribute('aria-pressed',!!v);
+for(const k in plans){el(k).setAttribute('aria-pressed',k===id);el(k).firstChild.src=style+'-'+k+v+'.jpg'}}
+el('a').onclick=()=>{v=0;voir()};el('b').onclick=()=>{v=1;voir()};
+for(const k in plans){const x=document.createElement('button');x.id=k;x.innerHTML='<img alt="">'+plans[k];x.onclick=()=>{id=k;voir();el('a').scrollIntoView({block:'start'})};document.querySelector('main').append(x)}voir()</script></html>
