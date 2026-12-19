@@ -1,10 +1,32 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sira · Riposte dans le désert</title>
 <style>body{background:#211814;color:#fff4db;font:16px/1.5 system-ui;margin:32px auto;padding:0 4vw;max-width:1180px}h1{font:normal clamp(32px,5vw,56px) Georgia;margin:8px 0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px}figure{margin:0}img{width:100%;border-radius:10px}a,small{color:#ffd68b}small{letter-spacing:2px}nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}nav a{padding:10px 18px;background:#ffcd79;color:#301903;border-radius:26px;font-weight:bold;text-decoration:none}p{max-width:80ch}</style>
-<small>SIRA &nbsp; / &nbsp; A615E9E</small><h1>Riposte dans le désert</h1>
+<small>SIRA &nbsp; / &nbsp; 8D5E3A9</small><h1>Riposte dans le désert</h1>
 <p>Avance jusqu’aux loups. En selle, appuie sur 1 pour souffler. C permet de descendre et de remonter. À pied, F frappe un brigand proche ou lance une pierre à distance. Quand un brigand arme son tir, appuie sur 4 pour faire un écart. Sur écran tactile, utilise les boutons autour de la carte.</p>
-<nav><a href="../?start=mecque&souk=1&jahiliya&desert=location&v=a615e9e">Souffle niveau 1</a><a href="../?start=mecque&souk=1&jahiliya&desert=achat&souffle=2&v=a615e9e">Souffle niveau 2</a></nav>
+<nav><a href="../?start=mecque&souk=1&jahiliya&desert=location&v=8d5e3a9">Souffle niveau 1</a><a href="../?start=mecque&souk=1&jahiliya&desert=achat&souffle=2&v=8d5e3a9">Souffle niveau 2</a></nav>
 <p>Captures de test dans Godot. Pour les vues d’attaque, la caméra est placée sur le côté et les attaques sont déclenchées une par une.</p>
+<style>
+.compare{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px #eeba6860}
+.compare img{display:block;border-radius:0}
+.compare .before{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.compare div{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#ffe7a9}
+.compare span{position:absolute;bottom:5%;padding:5px 12px;border-radius:4px;background:#291703dd;font-weight:bold;font-size:14px}
+input{width:100%;margin:16px 0;accent-color:#ffc568;cursor:ew-resize}
+</style>
+<h2>La taille des loups</h2>
+<div class="compare"><img src="sable-loups16.jpg" alt="Loup agrandi et jauge segmentée"><img class="before" src="act-loups16.jpg" alt="Loup avant modification"><div></div><span style="left:3%">Avant</span><span style="right:3%">Après</span></div>
+<input aria-label="Comparer avant et après" type="range" min="0" max="100" value="50">
+<h2>Le souffle II</h2>
+<div class="compare"><img src="sable-vent27.jpg" alt="Nouvelle rafale et jauges"><img class="before" src="act-vent27.jpg" alt="Ancienne rafale avec points de vie"><div></div><span style="left:3%">Avant</span><span style="right:3%">Après</span></div>
+<input aria-label="Comparer avant et après" type="range" min="0" max="100" value="50">
 <script>
+for(const control of document.querySelectorAll('input')){
+ const photo=control.previousElementSibling;
+ control.oninput=()=>{
+ const x=control.value;
+ photo.querySelector('.before').style.clipPath='inset(0 '+(100-x)+'% 0 0)';
+ photo.querySelector('div').style.left=x+'%';
+ };
+}
 for(const [title,images] of [
 ['En selle, à pied, puis en selle',['mode0','mode1','mode2']],
 ['Le souffle I',['vent14','vent17','vent110']],
@@ -13,5 +35,5 @@ for(const [title,images] of [
 ['Le bond du loup',['loups6','loups16','loups21']],
 ['Le lancer de pierre',['brigands6','brigands12','brigands16']]
 ]){
-document.body.insertAdjacentHTML('beforeend','<h2>'+title+'</h2><main>'+images.map((i,j)=>'<a href="act-'+i+'.jpg"><img alt="'+title+' · '+(j+1)+'" src="act-'+i+'.jpg"></a>').join('')+'</main>')
+document.body.insertAdjacentHTML('beforeend','<h2>'+title+'</h2><main>'+images.map((i,j)=>'<a href="sable-'+i+'.jpg"><img alt="'+title+' · '+(j+1)+'" src="sable-'+i+'.jpg"></a>').join('')+'</main>')
 }</script></html>
