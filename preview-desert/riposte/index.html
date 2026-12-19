@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sira · Riposte dans le désert</title>
+<style>body{background:#211814;color:#fff4db;font:16px/1.5 system-ui;margin:32px auto;padding:0 4vw;max-width:1180px}h1{font:normal clamp(32px,5vw,56px) Georgia;margin:8px 0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px}figure{margin:0}img{width:100%;border-radius:10px}a,small{color:#ffd68b}small{letter-spacing:2px}nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}nav a{padding:10px 18px;background:#ffcd79;color:#301903;border-radius:26px;font-weight:bold;text-decoration:none}p{max-width:80ch}</style>
+<small>SIRA &nbsp; / &nbsp; 4BB5D7D</small><h1>Riposte dans le désert</h1>
+<p>Avance jusqu’aux loups. Utilise 1 pour souffler et F pour lancer une pierre. Quand un brigand arme son tir, appuie sur 4 pour faire un écart. Sur écran tactile, utilise les boutons autour de la carte.</p>
+<nav><a href="../?start=mecque&souk=1&jahiliya&desert=location&v=4bb5d7d">Souffle niveau 1</a><a href="../?start=mecque&souk=1&jahiliya&desert=achat&souffle=2&v=4bb5d7d">Souffle niveau 2</a></nav>
+<p>Captures de test dans Godot. Pour voir les gestes de profil, la caméra est placée sur le côté et les attaques sont déclenchées une par une.</p>
+<script>
+for(const [title,images] of [
+['Le souffle I',['vent14','vent17','vent110']],
+['Le souffle II',['vent24','vent27','vent210']],
+['Les pillards descendent',['cavaliers6','cavaliers16','cavaliers28','cavaliers37']],
+['Le bond du loup',['loups6','loups16','loups21']],
+['Le lancer de pierre',['brigands6','brigands12','brigands16']]
+]){
+document.body.insertAdjacentHTML('beforeend','<h2>'+title+'</h2><main>'+images.map((i,j)=>'<a href="raf-'+i+'.jpg"><img alt="'+title+' · '+(j+1)+'" src="raf-'+i+'.jpg"></a>').join('')+'</main>')
+}</script></html>
