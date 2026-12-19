@@ -1,0 +1,50 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../index.icon.png"><title>Sira • Avant et après</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff7e8;color:#321b19;font:17px/1.5 system-ui,sans-serif}
+main,header{width:min(1060px,93%);margin:auto}header{padding:24px 0 0}header b,small{font-size:13px;font-weight:800;letter-spacing:.13em;color:#984216}
+h1,h2{font-family:Georgia,serif;line-height:1.12;margin:.3em 0}h1{font-size:clamp(36px,6vw,65px)}h2{font-size:clamp(27px,4vw,36px)}
+p{max-width:76ch;margin:.6em 0 1em}nav{display:flex;flex-wrap:wrap;gap:8px}a{color:#075f5c;font-weight:700;text-underline-offset:4px}nav a,.play{background:#115b53;color:#fff;text-decoration:none;padding:9px 16px;border-radius:22px;font-size:15px;display:inline-block}nav a:hover,.play:hover{background:#873916}
+section{padding:26px 0;border-bottom:1px solid #d5baa0}figure{position:relative;margin:0}figcaption{position:absolute;top:8px;left:8px;padding:4px 11px;background:#351f18ed;color:white;border-radius:14px;font-weight:700;font-size:14px;pointer-events:none}
+figure+figure figcaption{background:#07564af5}video,img{width:100%;display:block;border-radius:14px}video{background:#362615}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.center{max-width:780px;margin:16px auto}button{font:inherit;font-weight:700;background:transparent;color:#075f5c;border:1px solid #075f5c;padding:7px 15px;border-radius:24px;cursor:pointer;margin:0 6px 12px 0}button[aria-pressed=true]{background:#075f5c;color:white}
+footer{padding:25px 0 50px}summary{cursor:pointer;font-weight:700}li{margin:10px 0}
+@media(max-width:620px){.pair{grid-template-columns:1fr}.faces{grid-template-columns:1fr 1fr}figcaption{font-size:12px}body{font-size:16px}nav a{font-size:14px;padding:8px 13px}}
+</style>
+<header><b>SIRA　◆　CHAPITRE 1　/　494F70D</b><h1>Avant et après</h1>
+<nav><a href="#flammes">Torches</a><a href="#ville">Décors</a><a href="#visages">Visages</a><a href="#pierre">Pierre noire</a><a href="#tests">Tests</a></nav></header>
+<main>
+<section id="flammes"><h2>Les torches en mouvement</h2><p>Deux essais filmés dans le jeu. Regarde le bord du feu et la pointe qui se replie. Les vidéos tournent en boucle.</p>
+<div class="pair"><figure><video src="Sira-Torche.mp4" autoplay loop muted playsinline controls></video><figcaption>Avant</figcaption></figure><figure><video src="Sira-Flamme.mp4" autoplay loop muted playsinline controls></video><figcaption>Après</figcaption></figure></div>
+<a href="Sira-Flamme.mp4">Ouvrir la nouvelle flamme en plein écran</a></section>
+<section id="ville"><h2>Les matières de La Mecque</h2><p>Choisis un lieu, puis passe d’une prise à l’autre au même endroit. Observe le grain du sol, les palmiers et les tissus. Les personnages peuvent se déplacer entre les prises.</p>
+<div id="lieux"></div><div id="versions"></div><a id="zoom" href="artisans-apres.png"><img alt="Vue du quartier des artisans après retouche" id="vue" src="artisans-apres.png"></a>
+<p><a href="Sira-Matieres.jpg">Voir deux quartiers sur une planche avant / après</a></p>
+<h2>Le souk au fil du développement</h2><p>Deux captures plus anciennes montrent l’arrivée des tentures. Le point de vue varie légèrement.</p><div class="pair" data-id="souk"></div></section>
+<section id="visages"><h2>Adam et Mikhaïl</h2><p>Les reflets des yeux sont volontairement discrets. Touche une image pour examiner la capture d’origine.</p>
+<div class="pair faces" data-id="adam"></div><div class="pair faces" data-id="mikhail"></div>
+<h2>Le recul de la caméra</h2><p>Ancien cadrage à gauche, nouveau à droite. Cette comparaison vient d’une étape précédente.</p>
+<a href="Sira-Mikhail-zoom.jpg"><img loading="lazy" src="Sira-Mikhail-zoom.jpg" alt="Mikhaïl en gros plan puis avec davantage de décor"></a><p><a class="play" href="../../?depuis=demo_pote&amp;langue=fr&amp;v=494f70d-1797510284">Jouer la rencontre avec Mikhaïl</a></p></section>
+<section id="pierre"><h2>La Pierre noire et les quatre chefs</h2><p>Deux étapes de la modélisation artistique. En haut, la première version lisse. En bas, le relief ajouté. La forme exacte en 605 reste inconnue.</p>
+<div class="center"><a href="Sira-Pierre-comparaison.jpg"><img loading="lazy" src="Sira-Pierre-comparaison.jpg" alt="Deux angles de la pierre avant et après ajout du relief"></a>
+<p>Extrait de travail du portage du manteau</p><video controls playsinline preload="metadata" src="Sira-Portage-final.mp4"></video></div>
+<nav><a href="../../?depuis=demo_pierre_noire&amp;langue=fr&amp;v=494f70d-1797510284">Jouer la Pierre noire</a><a href="../../?depuis=demo_gigot&amp;langue=fr&amp;v=494f70d-1797510284">Jouer la balance truquée</a></nav></section>
+<section id="tests"><h2>Ce qu’une image ne montre pas</h2>
+<p>Au retour de Hirâ, Adam reprenait parfois la main avant la fin du traîneau. Le test détectait la disparition du fil et un déplacement brutal. Le même scénario a atteint la fin sans ces deux erreurs après correction.</p>
+<ul><li><a href="tests.txt">Lire les extraits avant et après du test 007 et les trois contrôles finaux</a></li>
+<li><a href="https://github.com/membredelegues/sira-v2/compare/6d3525d...494f70d">Voir les changements du code sur GitHub</a></li>
+<li><a href="https://github.com/membredelegues/sira-v2-web/actions/runs/50053804265">Vérifier le déploiement du jeu</a></li></ul>
+<p>Sur 85 parcours automatisés, 81 ont réussi au premier passage. Les quatre autres ont réussi après correction du traîneau ou du test du bouton anglais. Le moteur a signalé un calcul 3D invalide sur le toit dans cinq parcours. Ils sont allés au bout, mais la cause reste à confirmer.</p>
+<p>Les captures sont des archives de développement. Les démos ouvrent le jeu en ligne et peuvent affecter sa sauvegarde. Pour préserver ta partie, ouvre les démos dans une fenêtre privée.</p></section>
+<footer><a href="../../?langue=fr&amp;v=494f70d-1797510284">Ouvrir Sira</a></footer>
+</main><script>
+for(const el of document.querySelectorAll('[data-id]')) for(const side of ['avant','apres']){
+ const n=el.dataset.id+'-'+side+'.png',l=side==='avant'?'Avant':'Après';
+ el.insertAdjacentHTML('beforeend','<figure><a href="'+n+'"><img loading="lazy" src="'+n+'" alt="'+el.dataset.id+' · '+l+'"></a><figcaption>'+l+'</figcaption></figure>')
+}
+let lieu='artisans',version='apres';
+function options(id,values){const parent=document.getElementById(id);for(const [v,label] of Object.entries(values)){
+ const b=document.createElement('button');b.textContent=label;b.dataset.value=v;b.onclick=()=>{if(id==='lieux')lieu=v;else version=v;show()};parent.append(b)}}
+function show(){for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.value===lieu||b.dataset.value===version));const url=lieu+'-'+version+'.png';document.getElementById('zoom').href=url;const img=document.getElementById('vue');img.src=url;img.alt=lieu+' · '+version}
+options('lieux',{artisans:'Artisans',marche:'Marché',poetes:'Poètes',puits:'Puits',maisons:'Maisons'});options('versions',{avant:'Avant',apres:'Après'});show()
+</script></html>

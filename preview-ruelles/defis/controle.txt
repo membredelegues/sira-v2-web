@@ -1,0 +1,74 @@
+chrono10
+TEST piste 1 true temps 5.33333333333332 porte 10 position (-52.99995, 0.000843, 35.78811)
+TEST piste 0 true temps 11.6166666666668 porte 11 position (-0.053439, 0.000942, 41.83464)
+TEST record 117 true 0 0.5
+TEST piste 2 true temps 2.11666666666666 porte 5 position (-49.8, 3.115003, 15.19605)
+TEST piste 3 true temps 7.53333333333331 porte 6 position (255.0808, 0.000128, -3.254339)
+TEST piste 4 true temps 6.14999999999998 porte 5 position (307.8116, 0.000469, -23.91094)
+TEST piste 5 true temps 1.88333333333333 porte 4 position (-54.124, 0.000469, 22.20047)
+TEST vol 2 4
+TEST toit toit_marche_ouest (-15.0, 5.17758, 19.0)
+TEST toit toit_marche_est (30.0, 4.598573, -7.0)
+TEST toit tour_guet_ouest (-61.0, 9.49166, -15.0)
+TEST toit balcon_nord_kaaba (-62.0, 10.648, 43.0)
+TEST secrets ["toit_1", "toit_2", "toit_3"]
+RESULT []
+chrono11
+TEST piste 1 true temps 5.33333333333332 porte 10 position (-52.99995, 0.000843, 35.78811)
+TEST piste 0 true temps 11.6166666666668 porte 11 position (-0.053439, 0.000942, 41.83464)
+TEST record 117 true 0 0.5
+TEST piste 2 true temps 2.11666666666666 porte 5 position (-49.8, 3.115003, 15.19605)
+TEST piste 3 true temps 7.53333333333331 porte 6 position (255.0808, 0.000128, -3.254339)
+TEST piste 4 true temps 6.14999999999998 porte 5 position (307.8116, 0.000469, -23.91094)
+TEST piste 5 true temps 1.88333333333333 porte 4 position (-54.124, 0.000469, 22.20047)
+TEST vol 2 4
+TEST toit toit_marche_ouest (-15.0, 5.17758, 19.0)
+TEST toit toit_marche_est (30.0, 4.598573, -7.0)
+TEST toit tour_guet_ouest (-61.0, 9.49166, -15.0)
+TEST toit balcon_nord_kaaba (-62.0, 10.648, 43.0)
+TEST secrets ["toit_1", "toit_2", "toit_3"]
+RESULT []
+cour4
+TEST cache cherche [(23.0, 0.0, 36.0), (32.0, 0.0, 28.0)]
+TEST enfant (23.38886, 0.0, 38.61438)
+TEST enfant (34.96823, 0.0, 29.49218)
+TEST trouves [0, 1]
+TEST tactile c/roll
+TEST tactile c/slide
+TEST enchaînement 2 vitesse 0.153
+RESULT []
+lib25
+TEST obstacle (-6.85, 0.05, 23.0) true
+TEST obstacle (6.85, 0.05, 14.0) true
+TEST obstacle (-43.13, 0.05, 24.68) true
+TEST obstacle (-48.0, 5.0, 20.5) true
+TEST obstacle (-50.0, 0.05, 28.3) true
+TEST obstacle (-46.0, 0.05, 28.3) true
+TEST chat silencieux true
+TEST appui true (-48.0, 0.9, 30.68526) ["", "appui"]
+TEST recul 4.84999990463257
+TEST saut_libre true (-48.0, 0.00084, 27.01935) [""]
+TEST equilibre true (-49.8, 3.117046, 22.19454) ["", "equilibre"]
+TEST corde true (-47.9, 3.010054, 18.35501) ["", "corde"]
+TEST rebond true (-44.15, 4.602507, 26.0) ["", "rebond"]
+TEST palan true (-52.32, 3.165199, 15.0) [""]
+TEST rideau true (-48.0, 0.000391, 21.64167) [""]
+TEST roue true (-52.2, 0.000917, 28.90836) [""]
+TEST derapage true (-34.0, 0.000391, 19.6) ["", "derapage"]
+TEST roulade true (-34.0, 0.000794, 18.29569) ["", "roulade"]
+TEST glissade true (-57.0, 0.000391, 26.34747) ["", "roulade", "glissade"]
+TEST profil true (-48.11906, 0.000941, 10.07358) ["", "profil"]
+TEST nuit true 1.0 absents 48
+TEST dormeurs 5 noctambules 2 stores 10
+TEST ronflements 2
+RESULT []
+record23
+TEST piste 0 true temps 11.6166666666668 porte 11 position (-0.053439, 0.000942, 41.83464)
+TEST record 117 true 0 0.91666666666667
+TEST vol 2 4
+TEST toit toit_marche_ouest (-15.0, 5.17758, 19.0)
+TEST toit toit_marche_est (30.0, 4.598573, -7.0)
+TEST toit tour_guet_ouest (-61.0, 9.49166, -15.0)
+TEST toit balcon_nord_kaaba (-62.0, 10.648, 43.0)
+TEST secrets ["toit_1", "toit_2"]
+RESULT []

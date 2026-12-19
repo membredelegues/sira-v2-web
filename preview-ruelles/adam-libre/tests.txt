@@ -1,0 +1,18 @@
+TEST appui true (-48.0, 0.793359, 30.59082) ["", "appui"]
+TEST monte true (-48.0, 3.115823, 24.99426) ["", "bord", "monte"]
+TEST equilibre true (-49.8, 3.117464, 21.8726) ["", "equilibre"]
+TEST corde true (-47.9, 3.010054, 18.35501) ["", "corde"]
+TEST rebond true (-44.15, 4.602507, 26.0) ["", "rebond"]
+TEST palan true (-52.32, 3.165199, 15.0) [""]
+TEST rideau true (-48.0, 0.000391, 21.64167) [""]
+TEST roue true (-52.2, 0.000422, 28.26667) [""]
+TEST derapage true (-34.0, 0.000391, 19.6) ["", "derapage"]
+TEST roulade true (-34.0, 0.000794, 18.29569) ["", "roulade"]
+TEST glissade true (-57.0, 0.000391, 26.3573) ["", "roulade", "glissade"]
+TEST profil true (-48.11906, 0.000941, 10.07324) ["", "profil"]
+TEST tir 0 true
+TEST tir 3 true
+TEST tir 4 true
+TEST tir 5 true
+TEST nuit true 1.0 absents 32
+RESULT []

@@ -1,0 +1,29 @@
+SIRA · Essai 007 · Extraits du journal Godot
+Avant
+JOUEUR ECHEC : PLUS DE POINTILLÉS : Adam a la main, un objectif, et rien ne le guide  [hira_plume | Ramène-le chez lui, à La Mecque, Adam (245.0, 23.4, -208.2), 568s]
+JOUEUR ECHEC : ADAM TÉLÉPORTÉ de (245.0, 23.4, -208.2) à (48.5, 0.2, 20.8) alors qu'il avait la main  [hira_plume | Ramène-le chez lui, à La Mecque, Adam (48.5, 0.2, 20.8), 605s]
+JOUEUR 1280x720 clavier : 2 ECHEC(S)
+
+Après correction du traîneau
+JOUEUR étape hira_plume (447 s)
+JOUEUR étape chez-gamin (576 s)
+JOUEUR étape feu (586 s)
+JOUEUR étape doua (597 s)
+JOUEUR étape fin (630 s)
+JOUEUR 1280x720 clavier : OK (chapitre joué jusqu'au bout, 10 min de jeu)
+
+Dernière vérification du chapitre sur 494f70d
+JOUEUR étapes : reveil > bedouins > pote > col > marche > kaaba > chantier > pierre-noire > gigot > soir > matin2 > devin > bassem > devin2 > gamin > taverne2 > louer_chameau > monter_chameau > hira_plume > chez-gamin > feu > doua > fin
+JOUEUR 1180x820 doigts : OK (chapitre joué jusqu'au bout, 10 min de jeu)
+JOUEUR étapes : reveil > bedouins > pote > col > marche > kaaba > chantier > pierre-noire > gigot > soir > matin2 > devin > bassem > devin2 > gamin > taverne2 > louer_chameau > monter_chameau > hira_plume > chez-gamin > feu > doua > fin
+JOUEUR 1280x720 clavier : OK (chapitre joué jusqu'au bout, 10 min de jeu)
+JOUEUR étapes : reveil > bedouins > pote > col > marche > kaaba > chantier > pierre-noire > gigot > soir > matin2 > devin > bassem > devin2 > gamin > taverne2 > louer_chameau > monter_chameau > hira_plume > chez-gamin > feu > doua > fin
+JOUEUR 844x390 doigts : OK (chapitre joué jusqu'au bout, 11 min de jeu)
+
+QA JAMAIS COINCE La Mecque : OK (1214 endroits, 0 déblocages automatiques)
+QA JAMAIS COINCE taif : OK (180 endroits, 0 déblocages automatiques)
+QA JAMAIS COINCE ukaz : OK (180 endroits, 0 déblocages automatiques)
+QA ADAM VISIBLE : OK (1200 images au réveil)
+QA POUVOIRS ok    : retour libre après la seconde visite
+QA POUVOIRS ok    : après le bois, Adam est libre
+QA POUVOIRS ok    : caméra de jeu après le bois

@@ -1,0 +1,24 @@
+TEST obstacle (-6.85, 0.05, 23.0) true
+TEST obstacle (6.85, 0.05, 14.0) true
+TEST obstacle (-43.13, 0.05, 24.68) true
+TEST obstacle (-48.0, 5.0, 20.5) true
+TEST obstacle (-50.0, 0.05, 28.3) true
+TEST obstacle (-46.0, 0.05, 28.3) true
+TEST chat silencieux true
+TEST appui true (-48.0, 0.9, 30.68526) ["", "appui"]
+TEST recul 4.84999990463257
+TEST saut_libre true (-48.0, 0.00084, 27.01935) [""]
+TEST equilibre true (-49.8, 3.117046, 22.19454) ["", "equilibre"]
+TEST corde true (-47.9, 3.010054, 18.35501) ["", "corde"]
+TEST rebond true (-44.15, 4.602507, 26.0) ["", "rebond"]
+TEST palan true (-52.32, 3.165199, 15.0) [""]
+TEST rideau true (-48.0, 0.000391, 21.64167) [""]
+TEST roue true (-52.2, 0.000917, 28.90836) [""]
+TEST derapage true (-34.0, 0.000391, 19.6) ["", "derapage"]
+TEST roulade true (-34.0, 0.000794, 18.29569) ["", "roulade"]
+TEST glissade true (-57.0, 0.000391, 26.34747) ["", "roulade", "glissade"]
+TEST profil true (-48.11906, 0.000941, 10.07358) ["", "profil"]
+TEST nuit true 1.0 absents 48
+TEST dormeurs 5 noctambules 2 stores 10
+TEST ronflements 2
+RESULT []
