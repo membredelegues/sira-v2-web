@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sira · Sur la piste</title>
+<style>body{background:#211814;color:#fff4db;font:16px/1.5 system-ui;margin:32px auto;padding:0 4vw;max-width:1180px}h1{font:normal clamp(32px,5vw,56px) Georgia;margin:8px 0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px}figure{margin:0}img{width:100%;border-radius:10px}a,small{color:#ffd68b}small{letter-spacing:2px}nav{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}nav a{padding:10px 18px;background:#ffcd79;color:#301903;border-radius:26px;font-weight:bold;text-decoration:none}p{max-width:80ch}</style>
+<small>SIRA &nbsp; / &nbsp; D3B291A</small><h1>Sur la piste</h1>
+<p>Avance jusqu’à la meute. Attends que les loups se rapprochent, puis touche le bouton du souffle ou appuie sur 1.</p>
+<nav><a href="../?start=mecque&souk=1&jahiliya&desert=location&v=d3b291a">Souffle niveau 1</a><a href="../?start=mecque&souk=1&jahiliya&desert=achat&souffle=2&v=d3b291a">Souffle niveau 2</a></nav>
+<p>Captures de test dans Godot. Pour voir les gestes de profil, la caméra est placée sur le côté et les attaques sont déclenchées une par une.</p>
+<script>
+for(const [title,images] of [
+['Le bond du loup',['loups12','loups16','loups21']],
+['Le lancer de pierre',['brigands6','brigands12','brigands16']],
+['La charge',['cavaliers12','cavaliers16']],
+['Le souffle au niveau 1',['vent16','vent114']],
+['Le souffle au niveau 2',['vent26','vent214']]
+]){
+document.body.insertAdjacentHTML('beforeend','<h2>'+title+'</h2><main>'+images.map((i,j)=>'<a href="attaque-'+i+'.jpg"><img alt="'+title+' · '+(j+1)+'" src="attaque-'+i+'.jpg"></a>').join('')+'</main>')
+}</script></html>
