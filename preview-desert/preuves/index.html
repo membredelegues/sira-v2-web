@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sira · Les pistes du désert</title>
+<style>body{background:#201612;color:#fff4db;font:17px/1.5 system-ui;margin:5vw auto;padding:0 4vw;max-width:1180px}h1{font: bold clamp(35px,5vw,62px) Georgia;margin:12px 0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));gap:22px}figure{margin:0}img{width:100%;border-radius:12px}a{color:#ffd68b}nav{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}nav a{padding:10px 18px;background:#ffcd79;color:#301903;border-radius:26px;font-weight:bold;text-decoration:none}small{color:#ffce85;letter-spacing:2px}</style>
+<small>SIRA &nbsp; / &nbsp; d0be17a</small><h1>Les pistes du désert</h1>
+<p>Avance sur la piste. Quand les loups se rapprochent, dirige la monture vers eux et appuie sur 1 ou touche le bouton du souffle.</p>
+<nav><a href="../?start=mecque&souk=1&jahiliya&desert=achat&v=d0be17a">Essayer le chameau acheté</a><a href="../?start=mecque&souk=1&jahiliya&desert=location&v=d0be17a">Essayer la location</a></nav>
+<h2>Première sortie</h2><p>Captures du jeu dans Godot sur ordinateur. Clique sur une image pour l’agrandir.</p>
+<main id="route"></main>
+<h2>Rencontres en test</h2><p>Pour ces captures, les rencontres ont été déclenchées une par une avec les pouvoirs au niveau 3. En jeu, tu commences avec le souffle au niveau 1.</p>
+<main id="tests"></main><script>
+for(const [id,title] of Object.entries({'68':'La meute arrive sur la piste.','82':'Adam utilise le souffle. Le galop vient de se débloquer.',brigands2:'Les brigands à pied tendent une embuscade.',cavaliers2:'Les cavaliers se lancent à la poursuite d’Adam.',pierres2:'Les pierres tombent sur la route.',barriere2:'Un barrage coupe la piste.',sable2:'Une rafale de sable traverse la route.'})){
+ document.getElementById(id.endsWith('2')&&id.length>2?'tests':'route').insertAdjacentHTML('beforeend','<figure><a href="desert-'+id+'.jpg"><img alt="'+title+'" src="desert-'+id+'.jpg"></a><figcaption>'+title+'</figcaption></figure>')
+}</script></html>
