@@ -4,25 +4,26 @@
 *{box-sizing:border-box}body{margin:auto;max-width:1180px;background:#1f181b;color:#fff4e3;font:16px/1.45 system-ui;padding:20px 4vw 44px}header,.bar,nav,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}header{color:#f2c589;font-size:13px;font-weight:bold;letter-spacing:.14em}a{color:inherit}h1{font:normal clamp(30px,4vw,48px)/1.14 Georgia;margin:20px 0 8px}p{margin:8px 0 16px;color:#edcfb9}button{background:#402f35;color:#fff1da;font:600 14px system-ui;border:none;border-radius:20px;padding:10px 16px;cursor:pointer}button[aria-pressed=true],#play{background:#ffcf80;color:#382521}button:hover{filter:brightness(1.15)}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px auto;max-width:min(100%,125vh)}figure{margin:0}figcaption{justify-content:flex-start;font-weight:650;margin-bottom:8px}b{color:#ffd694;font-size:14px}video{display:block;width:100%;aspect-ratio:1;border-radius:12px;background:#342527}input{flex:1;min-width:60px;accent-color:#ffc779}footer{margin-top:24px;color:#dfc4ad;font-size:14px;max-width:84ch}#controls{position:sticky;bottom:0;background:#1f181bf5;padding:10px 0}button[hidden]{display:none}@media(max-width:650px){body{padding:14px}button{padding:9px 12px;font-size:13px}main{gap:9px}figcaption{font-size:13px}main.zoom{grid-template-columns:1fr}#controls{flex-wrap:nowrap}h1{margin-top:14px}}
 </style>
 <header>SIRA &nbsp; / &nbsp; ESSAI D’ANIMATION <a href="../">JOUER</a></header>
-<h1>Le mouvement des lèvres</h1>
+<h1>Ouverture de la bouche</h1>
 <p id="line">« Bonjour, comment ça va ? Tu viens avec moi ? »</p>
 <div class="bar"><nav><button id="fr" aria-pressed="true">Français</button><button id="en" aria-pressed="false">English</button></nav>
 <nav><button id="old" aria-pressed="false">Version en jeu à gauche</button><button id="zoom" hidden>Agrandir</button></nav></div>
+<div style="display:flex;align-items:center;gap:12px;margin:14px 0;flex-wrap:wrap"><span>Amplitude</span><nav><button id="big" aria-pressed="true">Par personnage</button><button id="small" aria-pressed="false">Premier essai</button></nav></div>
 <main><figure><figcaption id="tag"><b>A</b> TalkingHead</figcaption><video muted playsinline preload="auto"></video></figure>
 <figure><figcaption><b>B</b> OpenFaceFX</figcaption><video muted playsinline preload="auto"></video></figure></main>
 <div class="bar" id="controls"><button id="play">Lecture</button><input type="range" min="0" max="89" step="1" value="0" aria-label="Image"><button id="slow" aria-pressed="false">Ralenti × 0,5</button></div>
-<footer>Captures Godot sans son. Chaque colonne utilise les mêmes personnages et le même cadrage. Les essais A et B partagent une ouverture de bouche élargie. Les deux moteurs calculent le mouvement à partir du texte. Pour B en français, les sons ont été renseignés à la main. Le bouton « Version en jeu » affiche la référence française b11a896.</footer>
+<details style="margin-top:20px"><summary>Comparer en plein format sur le « a » · avant à gauche, après à droite</summary><a href="hauteur.jpg"><img style="width:100%" src="hauteur.jpg" alt="Avant et après sur les deux hommes et Mikhaïl"></a></details><footer>Captures Godot sans son. Chaque colonne utilise les mêmes personnages et le même cadrage. Réglage par personnage · La marchande conserve son animation. Les deux hommes ouvrent davantage la bouche en hauteur. Les plis aux coins des lèvres de Mikhaïl sont atténués. La référence en jeu reste inchangée. Les deux moteurs calculent le mouvement à partir du texte. Pour B en français, les sons ont été renseignés à la main. Le bouton « Version en jeu » affiche la référence française b11a896.</footer>
 <script>
 const $=id=>document.getElementById(id),vs=[...document.querySelectorAll('video')],range=document.querySelector('input'),press=(id,on)=>$(id).setAttribute('aria-pressed',String(on))
-let lang='fr',old=false,rate=1,playing=false,seq=0
+let big=true,lang='fr',old=false,rate=1,playing=false,seq=0
 function stop(){playing=false;vs.forEach(v=>v.pause());$('play').textContent='Lecture'}
 function start(){let s=++seq;playing=true;$('play').textContent='Pause';Promise.all(vs.map(v=>v.play())).catch(()=>{if(s===seq)stop()})}
 function seek(t){vs.forEach(v=>v.currentTime=t)}
 function load(){
  seq++;stop();$('old').hidden=lang==='en';$('line').textContent=lang==='fr'?'« Bonjour, comment ça va ? Tu viens avec moi ? »':'“Hello, how are you? Are you coming with me?”'
  $('tag').innerHTML=old?'<b>En jeu</b> b11a896':'<b>A</b> TalkingHead'
- press('old',old);press('fr',lang==='fr');press('en',lang==='en')
- vs.forEach((v,i)=>{v.src=(i?'B'+lang:old?'actuel':'A'+lang)+'.mp4';v.muted=true;v.playbackRate=rate})
+ press('big',big);press('small',!big);press('old',old);press('fr',lang==='fr');press('en',lang==='en')
+ vs.forEach((v,i)=>{v.src=(!i&&old?'actuel':(big?'ample-':'')+(i?'B':'A')+lang)+'.mp4';v.muted=true;v.playbackRate=rate})
  start()
 }
 vs[0].onended=()=>{if(playing){seek(0);start()}}
@@ -30,6 +31,7 @@ $('play').onclick=()=>playing?stop():start()
 $('slow').onclick=()=>{rate=rate===1?.5:1;press('slow',rate===.5);vs.forEach(v=>v.playbackRate=rate)}
 range.oninput=()=>{stop();seek(range.value/30)}
 for(const l of ['fr','en'])$(l).onclick=()=>{lang=l;old=false;load()}
+for(const id of ['big','small'])$(id).onclick=()=>{big=id==='big';load()}
 $('old').onclick=()=>{old=!old;load()}
 $('zoom').onclick=()=>{let on=document.querySelector('main').classList.toggle('zoom');$('zoom').textContent=on?'Côte à côte':'Agrandir'}
 function layout(){$('zoom').hidden=innerWidth>650}onresize=layout;layout()
