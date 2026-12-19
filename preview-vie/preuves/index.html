@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sira · Le souk en jeu</title>
+<style>body{background:#211b1a;color:#fff4db;font:17px/1.45 system-ui;margin:4vw auto;max-width:1180px;padding:0 4vw}h1,h2{font-family:Georgia,serif}h1{font-size:clamp(34px,6vw,62px);margin:0}h2{margin:1.6em 0 .45em}section{display:flex;gap:14px}figure{flex:1;margin:0}img{width:100%;border-radius:8px}a{color:#ffcb78}p{max-width:760px}nav{display:flex;gap:1em;flex-wrap:wrap}@media(max-width:700px){section{display:grid}}</style>
+<header>SIRA &nbsp; / &nbsp; ESSAI c2ba214</header><h1>Les visages du souk</h1>
+<p>Captures du moteur Godot. Les personnages sont placés au même endroit et les expressions déclenchées pour comparer les poses. En jeu, la caméra et l’éclairage varient selon la scène. Clique sur une image pour l’agrandir.</p>
+<nav><a href="../?start=mecque&souk=1&jahiliya">Explorer de jour</a><a href="../?start=mecque&souk=1&jahiliya&nocturne=1">Explorer de nuit</a></nav>
+<main></main>
+<script>
+for(const [title,images] of [
+["Le vendeur de gigot",[["vendeur-repos","Au repos"],["vendeur-rire","Français · Adam propose de payer par carte"],["vendeur-colere","Anglais · Il entend « flies » au lieu de « fries »"]]],
+["Mikaël face aux caravaniers",[["mika-repos","Au repos"],["mika-degout","Pendant les menaces"]]],
+["Le même brasero à trois heures du jour",[["torche-jour","Jour"],["torche-soir","Soir"],["torche-nuit","Nuit"]]]
+])document.querySelector("main").insertAdjacentHTML("beforeend",'<h2>'+title+'</h2><section>'+images.map(([file,cap])=>'<figure><a href="'+file+'.jpg"><img src="'+file+'.jpg" alt="'+cap+'"></a><figcaption>'+cap+'</figcaption></figure>').join('')+'</section>')
+</script>
+<h2>Rejouer les scènes</h2><p>Utilise une fenêtre privée pour garder ta sauvegarde habituelle. Les raccourcis lancent une étape du chapitre avec sauvegarde automatique.</p>
+<nav><a href="../?depuis=marche&langue=fr">Marché en français</a><a href="../?depuis=marche&langue=en">Marché en anglais</a><a href="../?depuis=pote&langue=fr">Caravaniers</a></nav></html>
