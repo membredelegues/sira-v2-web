@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>La Mecque · Les commerces</title>
+<style>body{background:#211b1a;color:#fff4db;font:17px/1.45 system-ui;margin:4vw auto;max-width:1450px;padding:0 4vw}h1,h2{font-family:Georgia,serif}h1{font-size:clamp(34px,6vw,62px);margin:0}h2{margin:1.6em 0 .45em}section{display:flex;gap:14px}figure{flex:1;margin:0}img{width:100%;border-radius:8px}a{color:#ffcb78}p{max-width:860px}nav{display:flex;gap:1em;flex-wrap:wrap}@media(max-width:700px){section{display:grid}}</style>
+<header>SIRA &nbsp; / &nbsp; ESSAI 9123f7f</header><h1>Les commerces de La Mecque</h1>
+<p>Captures dans Godot, à angle fixe. Clique sur chaque vue pour l’agrandir.</p>
+<nav><a href="../?start=mecque&souk=1&jahiliya">Depuis la porte</a><a href="../?start=mecque&souk=1&jahiliya&quartier=poetes">Depuis les poètes</a><a href="../?start=mecque&souk=1&jahiliya&quartier=puits">Depuis le puits, tourne à droite pour la piste</a></nav>
+<main></main><script>
+for(const [title,zone,note] of [
+["Sur la route d’Hirâ","piste","Le loueur, la tente et les montures bordent la piste. La voie reste libre."],
+["Au fond de la cour des poètes","devin","Le devin fait face à la cour. La file et le rabatteur suivent le même axe."],
+["À hauteur du potier","potier","Les jarres sont du côté de la cour de poterie. Les tissus sont plus au nord, en direction des tisserands."]
+])document.querySelector("main").insertAdjacentHTML("beforeend",'<h2>'+title+'</h2><p>'+note+'</p><section>'+["Avant","Après"].map((cap,i)=>{const file=zone+i;return '<figure><figcaption>'+cap+'</figcaption><a href="'+file+'.jpg"><img src="'+file+'.jpg" alt="'+title+' · '+cap+'"></a></figure>'}).join('')+'</section>')
+</script></html>
