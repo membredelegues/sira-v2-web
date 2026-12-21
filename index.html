@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr">
-	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='d6df740-1797825158'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-d6df740-1797825158.pck';window.SIRA_VILLE='sira-ville-5e22879ec0.pck';window.SIRA_CAMP='sira-camp-5e22879ec0.pck';window.SIRA_TENTE='sira-tente-5e22879ec0.pck';window.SIRA_CAMP_LEGER='sira-camp-5e22879ec0-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-5e22879ec0-leger.pck';window.SIRA_EDITEUR='sira-editeur-bddf1f8ee8.pck';window.SIRA_TAILLES={'sira-tente-5e22879ec0.pck':7347900,'sira-ville-5e22879ec0.pck':83140740,'sira-camp-5e22879ec0.pck':62282624,'sira-camp-5e22879ec0-leger.pck':49409840,'sira-ville-5e22879ec0-leger.pck':71012020};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
+<html lang="fr" translate="no">
+	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='53d6ada-1797846031'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-53d6ada-1797846031.pck';window.SIRA_VILLE='sira-ville-5e22879ec0.pck';window.SIRA_CAMP='sira-camp-5e22879ec0.pck';window.SIRA_TENTE='sira-tente-5e22879ec0.pck';window.SIRA_CAMP_LEGER='sira-camp-5e22879ec0-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-5e22879ec0-leger.pck';window.SIRA_EDITEUR='sira-editeur-bddf1f8ee8.pck';window.SIRA_TAILLES={'sira-tente-5e22879ec0.pck':7347900,'sira-ville-5e22879ec0.pck':83140740,'sira-camp-5e22879ec0.pck':62282624,'sira-camp-5e22879ec0-leger.pck':49409840,'sira-ville-5e22879ec0-leger.pck':71012020};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Sira v2</title>
@@ -98,13 +98,30 @@ body { color: white; background-color: #2a1408; overflow: hidden; touch-action: 
 		</div>
 
 		<script>
-/* Langue de la page de chargement (2026-11-29) : la même règle que le jeu (scripts/langue.gd) :
- * ?langue=en, sinon la langue du navigateur ; anglais ou français, jamais d'arabe. */
+/* Le chargeur et Godot partagent le dernier choix explicite. */
 (function () {
-	var q = /[?&]langue=(\w\w)/.exec(location.search);
-	var garde = ''; try { garde = localStorage.getItem('sira_langue') || ''; } catch (e) {}
-	var l = q ? q[1] : (garde || (navigator.language || '').slice(0, 2).toLowerCase());
-	window.siraEN = l === 'en';
+	function code(value) {
+		var lang = (value || '').toLowerCase().split(/[-_]/)[0];
+		return lang === 'en' || lang === 'fr' ? lang : '';
+	}
+	var url = new URL(location.href);
+	var demande = code(url.searchParams.get('langue'));
+	var garde = '';
+	try { garde = code(localStorage.getItem('sira_langue')); } catch (e) {}
+	window.siraChoixLangue = demande || garde;
+	window.siraAppliquerLangue = function (lang, manuel) {
+		window.siraEN = lang === 'en';
+		document.documentElement.lang = lang;
+		if (!manuel && !demande) return;
+		window.siraChoixLangue = lang;
+		try { localStorage.setItem('sira_langue', lang); } catch (e) {}
+		if (manuel) {
+			var page = new URL(location.href);
+			page.searchParams.set('langue', lang);
+			try { history.replaceState(history.state, '', page.href); } catch (e) {}
+		}
+	};
+	window.siraAppliquerLangue(window.siraChoixLangue || code(navigator.language) || 'fr', false);
 	var EN = {
 		'Chargement…': 'Loading…', 'Préparation…': 'Getting ready…', 'Démarrage du jeu…': 'Starting the game…',
 		'UN VOYAGE AU TEMPS DU PROPHÈTE (SAW)': 'A JOURNEY TO THE TIME OF THE PROPHET (SAW)',
@@ -170,7 +187,7 @@ body { color: white; background-color: #2a1408; overflow: hidden; touch-action: 
 
 		<script src="sira-moteur-d1761edc41.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-d6df740-1797825158.pck":4853940,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-53d6ada-1797846031.pck":4853828,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 // Petit départ : la tente du réveil fait partie des fichiers de départ (scripts/paquets.gd).
 if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA_TENTE] = window.SIRA_TAILLES[window.SIRA_TENTE];
