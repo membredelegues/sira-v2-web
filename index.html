@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" translate="no">
-	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='72b5a4c-1797847530'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-72b5a4c-1797847530.pck';window.SIRA_VILLE='sira-ville-5e22879ec0.pck';window.SIRA_CAMP='sira-camp-5e22879ec0.pck';window.SIRA_TENTE='sira-tente-5e22879ec0.pck';window.SIRA_CAMP_LEGER='sira-camp-5e22879ec0-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-5e22879ec0-leger.pck';window.SIRA_EDITEUR='sira-editeur-bddf1f8ee8.pck';window.SIRA_TAILLES={'sira-tente-5e22879ec0.pck':7347900,'sira-ville-5e22879ec0.pck':83140740,'sira-camp-5e22879ec0.pck':62282624,'sira-camp-5e22879ec0-leger.pck':49409840,'sira-ville-5e22879ec0-leger.pck':71012020};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
+	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='45f75ac-1797851080'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-45f75ac-1797851080.pck';window.SIRA_VILLE='sira-ville-5e22879ec0.pck';window.SIRA_CAMP='sira-camp-5e22879ec0.pck';window.SIRA_TENTE='sira-tente-5e22879ec0.pck';window.SIRA_CAMP_LEGER='sira-camp-5e22879ec0-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-5e22879ec0-leger.pck';window.SIRA_EDITEUR='sira-editeur-bddf1f8ee8.pck';window.SIRA_TAILLES={'sira-tente-5e22879ec0.pck':7347900,'sira-ville-5e22879ec0.pck':83140740,'sira-camp-5e22879ec0.pck':62282624,'sira-camp-5e22879ec0-leger.pck':49409840,'sira-ville-5e22879ec0-leger.pck':71012020};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Sira v2</title>
@@ -121,6 +121,12 @@ body { color: white; background-color: #2a1408; overflow: hidden; touch-action: 
 			try { history.replaceState(history.state, '', page.href); } catch (e) {}
 		}
 	};
+	window.siraLienReprise = function () {
+		var page = new URL(location.href);
+		page.searchParams.set('v', Date.now());
+		page.searchParams.set('langue', window.siraEN ? 'en' : 'fr');
+		return page.href;
+	};
 	window.siraAppliquerLangue(window.siraChoixLangue || code(navigator.language) || 'fr', false);
 	var EN = {
 		'Chargement…': 'Loading…', 'Préparation…': 'Getting ready…', 'Démarrage du jeu…': 'Starting the game…',
@@ -187,7 +193,7 @@ body { color: white; background-color: #2a1408; overflow: hidden; touch-action: 
 
 		<script src="sira-moteur-d1761edc41.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-72b5a4c-1797847530.pck":4856392,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-45f75ac-1797851080.pck":4870680,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 // Petit départ : la tente du réveil fait partie des fichiers de départ (scripts/paquets.gd).
 if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA_TENTE] = window.SIRA_TAILLES[window.SIRA_TENTE];
@@ -964,7 +970,7 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 						// Fichier remplacé par une publication plus récente : on recharge la page (une fois).
 						let deja = 0;
 						try { deja = +sessionStorage.getItem('sira404') || 0; sessionStorage.setItem('sira404', deja + 1); } catch (e) { /* rien */ }
-						if (deja < 2) { location.replace('./?v=' + Date.now() + (location.search.includes('atelier') ? '&atelier' : '')); await pause(60000); }
+						if (deja < 2) { location.replace(window.siraLienReprise()); await pause(60000); }
 						throw new Error('HTTP ' + r.status);
 					}
 					if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1274,7 +1280,11 @@ const engine = new Engine(GODOT_CONFIG);
 		if (!nom || window[etat]) return;
 		const d = window[etat] = { recu: 0, total: (window.SIRA_TAILLES || {})[nom] || 0, pret: false };
 		const suivre = setInterval(function () { const p = window.siraSuivi && window.siraSuivi(nom); if (p) d.recu = p.recu; }, 200);
-		function poser(buf) {
+		async function poser(buf) {
+			// La copie synchrone et le stockage de la ville attendent la fin du combat.
+			while (etat === 'siraVille' && window.siraCombat) {
+				await new Promise(function (resolve) { setTimeout(resolve, 150); });
+			}
 			engine.copyToFS(fichier, buf);
 			clearInterval(suivre);
 			d.recu = d.total;
@@ -1285,8 +1295,8 @@ const engine = new Engine(GODOT_CONFIG);
 			(window.siraPaquet ? window.siraPaquet(nom) : fetch(nom)).then(function (r) {
 				if (!r.ok) throw new Error('HTTP ' + r.status);
 				return r.arrayBuffer();
-			}).then(function (buf) {
-				poser(buf);
+			}).then(async function (buf) {
+				await poser(buf);
 				// Rangé dans la réserve d'un bloc, une fois déposé (siraGarder) : jamais deux dépôts pour un souci de réserve.
 				try { if (window.siraGarder) window.siraGarder(nom, buf); } catch (e) { console.warn('SIRA réserve ' + nom + ' : ' + e); }
 			}).catch(function (e) {
@@ -1295,9 +1305,9 @@ const engine = new Engine(GODOT_CONFIG);
 			});
 		}
 		// Déjà dans la réserve : lu hors du fil du jeu (siraLireReserve) ; sinon, ou au moindre souci, comme avant.
-		(window.siraLireReserve ? window.siraLireReserve(nom) : Promise.resolve(null)).then(function (buf) {
+		(window.siraLireReserve ? window.siraLireReserve(nom) : Promise.resolve(null)).then(async function (buf) {
 			if (buf) {
-				try { poser(buf); return; } catch (e) { console.warn('SIRA ' + fichier + ' : ' + e + ' (lecture habituelle)'); }
+				try { await poser(buf); return; } catch (e) { console.warn('SIRA ' + fichier + ' : ' + e + ' (lecture habituelle)'); }
 			}
 			essai(0);
 		}, function () { essai(0); });
