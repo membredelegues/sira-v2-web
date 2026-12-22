@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" translate="no">
-	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='052051f2-1797906146'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-052051f2-1797906146.pck';window.SIRA_VILLE='sira-ville-5e22879ec0.pck';window.SIRA_CAMP='sira-camp-5e22879ec0.pck';window.SIRA_TENTE='sira-tente-e504c10e-1797856333.pck';window.SIRA_CAMP_LEGER='sira-camp-5e22879ec0-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-5e22879ec0-leger.pck';window.SIRA_EDITEUR='sira-editeur-bddf1f8ee8.pck';window.SIRA_TAILLES={'sira-tente-e504c10e-1797856333.pck':7351388,'sira-ville-5e22879ec0.pck':83140740,'sira-camp-5e22879ec0.pck':62282624,'sira-camp-5e22879ec0-leger.pck':49409840,'sira-ville-5e22879ec0-leger.pck':71012020};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
+	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='052051f2-1797906146'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-052051f2-1797906146.pck';window.SIRA_VILLE='sira-ville-5e22879ec0.pck';window.SIRA_CAMP='sira-camp-5e22879ec0.pck';window.SIRA_TENTE='sira-tente-e504c10e-1797856333.pck';window.SIRA_CAMP_LEGER='sira-camp-5e22879ec0-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-5e22879ec0-leger.pck';window.SIRA_EDITEUR='sira-editeur-bddf1f8ee8.pck';window.SIRA_TAILLES={'sira-ame-a1dd5e8232.pck':22778540,'sira-tente-e504c10e-1797856333.pck':7351388,'sira-ville-5e22879ec0.pck':83140740,'sira-camp-5e22879ec0.pck':62282624,'sira-camp-5e22879ec0-leger.pck':49409840,'sira-ville-5e22879ec0-leger.pck':71012020};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Sira v2</title>
@@ -1038,7 +1038,7 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 	 * sortent sans réseau. (Jusqu'au 2026-12-08 La Mecque était gardée par le jeu dans user:// :
 	 * 78 Mo relus à chaque lancement avant même que le moteur démarre, voir _paquet_ville.) */
 	const RESERVE = 'sira-fichiers-1';
-	const garder = {};
+	const garder = {'sira-ame-a1dd5e8232.pck':true};
 	Object.keys(GODOT_CONFIG.fileSizes).forEach(function (n) { garder[n] = true; });
 	['SIRA_CAMP', 'SIRA_CAMP_LEGER', 'SIRA_VILLE', 'SIRA_VILLE_LEGER'].forEach(function (k) { if (window[k]) garder[window[k]] = true; });
 	const reserve = ('caches' in window) ? caches.open(RESERVE).catch(function () { return null; }) : Promise.resolve(null);
