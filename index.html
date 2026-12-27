@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" translate="no">
-	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='00bc281-1798385950'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-00bc281-1798385950.pck';window.SIRA_VILLE='sira-ville-5527ec05a1.pck';window.SIRA_CAMP='sira-camp-ff4e0379b8.pck';window.SIRA_TENTE='sira-tente-ff4e0379b8.pck';window.SIRA_CAMP_LEGER='sira-camp-ff4e0379b8-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-5527ec05a1-leger.pck';window.SIRA_EDITEUR='sira-editeur-bddf1f8ee8.pck';window.SIRA_TAILLES={'sira-tente-ff4e0379b8.pck':6552856,'sira-ville-5527ec05a1.pck':85023932,'sira-camp-ff4e0379b8.pck':72705524,'sira-camp-ff4e0379b8-leger.pck':48639716,'sira-ville-5527ec05a1-leger.pck':71305692};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
+	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='95e53fc-1798390899'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-95e53fc-1798390899.pck';window.SIRA_VILLE='sira-ville-94cc99c4e7.pck';window.SIRA_CAMP='sira-camp-0ae661e183.pck';window.SIRA_TENTE='sira-tente-0ae661e183.pck';window.SIRA_CAMP_LEGER='sira-camp-0ae661e183-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-94cc99c4e7-leger.pck';window.SIRA_EDITEUR='sira-editeur-bddf1f8ee8.pck';window.SIRA_TAILLES={'sira-tente-0ae661e183.pck':6554008,'sira-ville-94cc99c4e7.pck':85024860,'sira-camp-0ae661e183.pck':72791684,'sira-camp-0ae661e183-leger.pck':50979764,'sira-ville-94cc99c4e7-leger.pck':74312044};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Sira v2</title>
@@ -193,7 +193,7 @@ body { color: white; background-color: #2a1408; overflow: hidden; touch-action: 
 
 		<script src="sira-moteur-d1761edc41.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-00bc281-1798385950.pck":5671164,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-95e53fc-1798390899.pck":5672188,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 // Petit départ : la tente du réveil fait partie des fichiers de départ (scripts/paquets.gd).
 if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA_TENTE] = window.SIRA_TAILLES[window.SIRA_TENTE];
@@ -220,6 +220,23 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 	 * descend que s'il mesure que ça rame (scripts/qualite.gd). Seule exception : un appareil
 	 * faible à coup sûr (pas de puce graphique, ou 2 Go de mémoire) part en Moyenne. */
 	a.faible = /swiftshader|llvmpipe|software|microsoft basic/i.test(a.gpu) || (a.mem > 0 && a.mem <= 2);
+	/* Téléphone (yahya, 27/12 : « le jeu crashe pendant les démos ») : le navigateur ferme la page quand elle prend trop
+	 * de mémoire. Il reçoit toujours les paquets légers et des ombres plus petites ; l'image reste nette. */
+	a.telephone = a.tactile && Math.min(screen.width, screen.height) < 600;
+	/* La dernière partie s'est-elle arrêtée d'un coup, en plein jeu ? L'appareil a manqué de mémoire : on l'allège pour de bon. */
+	try {
+		if (a.tactile && localStorage.getItem('sira-en-jeu')) localStorage.setItem('sira-fragile', '1');
+		localStorage.removeItem('sira-en-jeu');
+		a.fragile = localStorage.getItem('sira-fragile') === '1';
+		if (a.tactile) {
+			const poser = function () { try { if (document.hidden) localStorage.removeItem('sira-en-jeu'); else if (window.siraEnJeu) localStorage.setItem('sira-en-jeu', '1'); } catch (e) { /* rien */ } };
+			document.addEventListener('visibilitychange', poser);
+			window.addEventListener('pageshow', poser);
+			window.addEventListener('pagehide', function () { try { localStorage.removeItem('sira-en-jeu'); } catch (e) { /* rien */ } });
+			setTimeout(function () { window.siraEnJeu = true; poser(); }, 30000);
+		}
+	} catch (e) { /* navigation privée */ }
+	if (a.fragile) a.faible = true;
 	a.niveau = a.faible ? 1 : 2;
 	const q = new URLSearchParams(location.search);
 	if (q.get('qualite')) a.force = q.get('qualite');
@@ -1330,6 +1347,7 @@ const engine = new Engine(GODOT_CONFIG);
 			a.debit_mesure = +d.toFixed(1);
 			leger = (a.mem > 0 && a.mem <= 2) || a.eco || /2g|3g/.test(a.reseau) || (d > 0 && d < 2.5);
 		}
+		if (a.telephone || a.fragile) leger = true;
 		if (a.leger_force) leger = a.leger_force === '1';
 		try { localStorage.setItem('sira-paquets2', JSON.stringify({ e: window.SIRA_CAMP, leger: leger })); } catch (e) { /* rien */ }
 		a.leger = leger;
