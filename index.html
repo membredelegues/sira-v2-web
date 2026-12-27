@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" translate="no">
-	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='9bb41d60b-1798238446'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-9bb41d60b-1798238446.pck';window.SIRA_VILLE='sira-ville-bf5e6af98c.pck';window.SIRA_CAMP='sira-camp-3441d588b3.pck';window.SIRA_TENTE='sira-tente-3441d588b3.pck';window.SIRA_CAMP_LEGER='sira-camp-3441d588b3-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-bf5e6af98c-leger.pck';window.SIRA_EDITEUR='sira-editeur-bddf1f8ee8.pck';window.SIRA_TAILLES={'sira-tente-3441d588b3.pck':6776420,'sira-ville-bf5e6af98c.pck':86186500,'sira-camp-3441d588b3.pck':72356028,'sira-camp-3441d588b3-leger.pck':52268828,'sira-ville-bf5e6af98c-leger.pck':72348932};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
+	<head><script>fetch('version.txt?t='+Date.now()).then(r=>r.text()).then(v=>{v=v.trim();if(v&&v!=='dcbdc1b-1798382092'&&!location.search.includes(v))location.replace('./?v='+v+(location.search?'&'+location.search.slice(1):'')+location.hash)}).catch(()=>{})</script><script>window.SIRA_PCK='sira-dcbdc1b-1798382092.pck';window.SIRA_VILLE='sira-ville-e29d6b67bc.pck';window.SIRA_CAMP='sira-camp-653fd4193a.pck';window.SIRA_TENTE='sira-tente-653fd4193a.pck';window.SIRA_CAMP_LEGER='sira-camp-653fd4193a-leger.pck';window.SIRA_VILLE_LEGER='sira-ville-e29d6b67bc-leger.pck';window.SIRA_EDITEUR='sira-editeur-bddf1f8ee8.pck';window.SIRA_TAILLES={'sira-tente-653fd4193a.pck':6552696,'sira-ville-e29d6b67bc.pck':85023932,'sira-camp-653fd4193a.pck':72705524,'sira-camp-653fd4193a-leger.pck':48639716,'sira-ville-e29d6b67bc-leger.pck':71305692};window.SIRA_POIDS={'sira-moteur-d1761edc41.wasm':8167695}</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Sira v2</title>
@@ -193,7 +193,7 @@ body { color: white; background-color: #2a1408; overflow: hidden; touch-action: 
 
 		<script src="sira-moteur-d1761edc41.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-9bb41d60b-1798238446.pck":5502644,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"sira-moteur-d1761edc41","experimentalVK":false,"fileSizes":{"sira-dcbdc1b-1798382092.pck":5670876,"sira-moteur-d1761edc41.wasm":32098367},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 // Petit départ : la tente du réveil fait partie des fichiers de départ (scripts/paquets.gd).
 if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA_TENTE] = window.SIRA_TAILLES[window.SIRA_TENTE];
@@ -868,6 +868,67 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 		plein.style.transform = 'translateX(' + (barreMax - 100).toFixed(1) + '%)';
 		if (dUnCoup) { void plein.offsetWidth; plein.style.transition = ''; }
 	}
+	// Chrome suspend requestAnimationFrame dans un onglet masqué. Pendant le premier
+	// chargement uniquement, une minuterie peut prendre le relais des images en attente.
+	// Le navigateur reste libre de ralentir ou suspendre cette minuterie.
+	const cadre = window.requestAnimationFrame.bind(window);
+	const annuler = window.cancelAnimationFrame.bind(window);
+	const attentes = new Map();
+	let relais = null;
+	function programmerRelais() {
+		if (!premier || !document.hidden || window.siraPauseOnglet || !attentes.size || relais !== null) return;
+		relais = setTimeout(function () {
+			relais = null;
+			if (!premier || !document.hidden || window.siraPauseOnglet) return;
+			const maintenant = performance.now();
+			for (const id of Array.from(attentes.keys())) {
+				if (!premier || !document.hidden || window.siraPauseOnglet) break;
+				const cb = attentes.get(id);
+				if (!cb) continue;
+				attentes.delete(id);
+				annuler(id);
+				try { cb(maintenant); } catch (err) { console.error(err); }
+			}
+			programmerRelais();
+		}, 100);
+	}
+	window.requestAnimationFrame = function (cb) {
+		const id = cadre(function (t) {
+			if (attentes.delete(id)) cb(t);
+		});
+		attentes.set(id, cb);
+		programmerRelais();
+		return id;
+	};
+	window.cancelAnimationFrame = function (id) {
+		attentes.delete(id);
+		annuler(id);
+	};
+	function visibiliteDepart() {
+		if (!document.hidden) {
+			clearTimeout(relais);
+			relais = null;
+		} else {
+			programmerRelais();
+			anticiperVille();
+		}
+	}
+	function anticiperVille() {
+		// Les liens d’étape attendent la ville dès le départ. deposer() ignore
+		// une seconde demande, même si le premier téléchargement est encore en cours.
+		if (premier && document.hidden && !window.siraPauseOnglet && window.siraCamp && window.siraCamp.pret &&
+				new URLSearchParams(location.search).has('depuis') && window.siraVilleDemande) window.siraVilleDemande();
+	}
+	document.addEventListener('visibilitychange', visibiliteDepart);
+	window.addEventListener('sira-camp-pret', anticiperVille);
+	function finirRelais() {
+		clearTimeout(relais);
+		document.removeEventListener('visibilitychange', visibiliteDepart);
+		window.removeEventListener('sira-camp-pret', anticiperVille);
+		// Les images natives encore inscrites reprendront au retour du joueur.
+		window.requestAnimationFrame = cadre;
+		window.cancelAnimationFrame = annuler;
+	}
 	window.siraBarre = function () { return premier ? barreMax : 0; };
 	window.siraChargement = function (pct, txt) {
 		const st = document.getElementById('status');
@@ -879,6 +940,7 @@ if (window.SIRA_TENTE && window.SIRA_TAILLES) GODOT_CONFIG.fileSizes[window.SIRA
 			// Le chargement est fini : la barre part pleine (le jeu s'arrête à 99 tant qu'il reste une image à dessiner).
 			if (jeu !== null) { barre(100); texte.textContent = texte.textContent.replace(/\d+ %$/, '100 %'); }
 			jeu = null;
+			if (premier) finirRelais();
 			premier = false;
 			st.style.transition = 'opacity .45s ease';
 			st.style.opacity = '0';
@@ -1247,7 +1309,11 @@ const engine = new Engine(GODOT_CONFIG);
 	}).then(function () {
 		// La page reste jusqu'à ce que le jeu dise qu'il est prêt (siraChargement(-1)). Filet : si le
 		// jeu ne l'a jamais appelée au bout de 20 s (autre scène), on la cache quand même.
-		setTimeout(function () { if (!window.siraChargementVu()) window.siraChargement(-1); }, 20000);
+		setTimeout(function filet() {
+			if (window.siraChargementVu()) return;
+			if (document.hidden) { document.addEventListener('visibilitychange', filet, {once:true}); return; }
+			window.siraChargement(-1);
+		}, 20000);
 	}, echec);
 
 	// Le campement : téléchargé dès que le départ est arrivé, pendant que le jeu démarre et que
@@ -1289,6 +1355,7 @@ const engine = new Engine(GODOT_CONFIG);
 			clearInterval(suivre);
 			d.recu = d.total;
 			d.pret = true;
+			if (etat === 'siraCamp') window.dispatchEvent(new Event('sira-camp-pret'));
 			console.log('SIRA ' + dit + ' (' + (buf.byteLength / 1e6).toFixed(0) + ' Mo)');
 		}
 		function essai(n) {
